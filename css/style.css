@@ -574,3 +574,6 @@ body.entering .tag { animation: tagIn 2.2s var(--ease) .2s both; }
 .close:focus-visible,
 .panel-foot button:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
 .nav button:focus:not(:focus-visible) { outline: none; }
+
+/* About / Contact title spacing (was inline; moved here for the CSP) */
+#panel .page-title { margin-top: 28px; }

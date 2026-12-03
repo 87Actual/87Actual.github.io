@@ -235,6 +235,11 @@
       });
     }
 
+    // Only https: and mailto: links from the data file ever become links
+    function safeUrl(u) {
+      return typeof u === "string" && /^(https:\/\/|mailto:)/i.test(u);
+    }
+
     function renderPanel(d) {
       const connected = Array.from(neighbors.get(d.id)).map(function (id) { return byId.get(id); });
       const chips = connected.map(function (n) {
@@ -327,13 +332,10 @@
       let html = "<div class=\"panel-scroll\">";
       html += "<div class=\"panel-head\"><span>" + esc(page.kicker) + "</span><span></span>";
       html += "<button class=\"close\" aria-label=\"Close\">&times;</button></div>";
-      html += "<h2 id=\"panel-title\" style=\"margin-top:28px\">" + esc(page.title) + "</h2>";
+      html += "<h2 id=\"panel-title\" class=\"page-title\">" + esc(page.title) + "</h2>";
       html += "<svg class=\"spray-line\" viewBox=\"0 0 180 14\" aria-hidden=\"true\"><path filter=\"url(#spray)\" d=\"M4 9 C 40 3, 90 12, 176 5\"/></svg>";
 
       if (name === "about") {
-        if (page.portrait) {
-          html += "<img class=\"portrait\" src=\"" + esc(page.portrait) + "\" alt=\"The artist as a kid in New York\" onerror=\"this.remove()\">";
-        }
         html += "<div class=\"statement\">";
         page.lines.forEach(function (line, i) {
           html += "<p" + (i === 3 ? " class=\"strong\"" : "") + ">" + esc(line) + "</p>";
@@ -351,8 +353,8 @@
         html += "<p class=\"lede\">" + esc(page.lede) + "</p>";
         html += "<ul class=\"contact-list\">";
         page.items.forEach(function (it) {
-          const val = it.href
-            ? "<a href=\"" + esc(it.href) + "\">" + esc(it.value) + "</a>"
+          const val = safeUrl(it.href)
+            ? "<a href=\"" + esc(it.href) + "\" rel=\"noopener noreferrer\">" + esc(it.value) + "</a>"
             : "<code>" + esc(it.value) + "</code>";
           html += "<li><span class=\"k\">" + esc(it.label) + "</span><span class=\"v\">" + val + "</span></li>";
         });
@@ -438,7 +440,7 @@
     const start = location.hash.slice(1);
     if (start && byId.has(start)) {
       setTimeout(function () { select(start); }, reduceMotion ? 0 : 900);
-    } else if (start && site[start]) {
+    } else if (start === "about" || start === "contact") {
       openPage(start);
     } else if (start === "rnd" || start.indexOf("rnd-") === 0) {
       // the R&D room opens itself (js/rnd.js)

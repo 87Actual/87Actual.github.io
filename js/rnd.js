@@ -263,7 +263,7 @@
     html += "<div class=\"codec-head\"><span>FILE <b>" + String(i).padStart(2, "0") + "</b> / " +
       String(research.length).padStart(2, "0") + " &nbsp;//&nbsp; " + esc(d.code) + "</span>" +
       "<button class=\"codec-close\" aria-label=\"Close file\">&times;</button></div>";
-    html += "<h2><span class=\"type\" style=\"--n:" + d.title.length + "\">" + esc(d.title) + "</span></h2>";
+    html += "<h2><span class=\"type\">" + esc(d.title) + "</span></h2>";
     html += "<div class=\"maturity " + esc(d.maturity.toLowerCase()) + "\">" + esc(d.maturity) + "</div>";
     html += "<p class=\"abstract\">" + esc(d.abstract) + "</p>";
     html += sec("Hypothesis", d.hypothesis);
@@ -271,9 +271,12 @@
     html += sec("Open questions", d.questions);
     html += "<div class=\"codec-sec\"><h3>COMPONENTS</h3><div class=\"codec-chips\">" + moons + "</div></div>";
     html += "</div>";
-    html += "<a class=\"repo-btn\" href=\"" + esc(d.repo) + "\" target=\"_blank\" rel=\"noopener\">" +
-      "<span>Open repository</span><span>&rarr;</span></a>";
+    if (/^https:\/\//i.test(d.repo || "")) {
+      html += "<a class=\"repo-btn\" href=\"" + esc(d.repo) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
+        "<span>Open repository</span><span>&rarr;</span></a>";
+    }
     codec.innerHTML = html;
+    codec.querySelector(".type").style.setProperty("--n", d.title.length);
     codec.classList.add("open");
     codec.setAttribute("aria-hidden", "false");
     codec.querySelector(".codec-close").addEventListener("click", deselect);
