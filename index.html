@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>87Actual / Lab</title>
+  <meta name="description" content="Exhibits from the 87Actual lab: space, AI, infrastructure, cyber.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rnd.css">
+  <script defer src="js/d3.min.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/rnd.js"></script>
+</head>
+<body>
+
+  <!-- Shared SVG filters: spray paint and paper grain -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="spray" x="-60%" y="-60%" width="220%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feGaussianBlur in="rough" stdDeviation="1.6"/>
+      </filter>
+      <filter id="spray-soft" x="-20%" y="-60%" width="140%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feGaussianBlur in="rough" stdDeviation="0.5"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- The graffiti on the museum wall -->
+  <svg class="tag" viewBox="0 0 600 420" aria-hidden="true">
+    <text x="20" y="330" filter="url(#spray)">87</text>
+    <text class="outline" x="34" y="318" filter="url(#spray)">87</text>
+    <g class="drips" filter="url(#spray)">
+      <rect x="118" y="318" width="7" height="70" rx="3"/>
+      <rect x="262" y="322" width="5" height="44" rx="2"/>
+      <rect x="402" y="316" width="8" height="92" rx="4"/>
+    </g>
+  </svg>
+
+  <header class="masthead">
+    <button class="mark" id="mark" type="button" aria-label="Show the welcome">87ACTUAL</button>
+    <span class="meta">LAB <span class="sep">/</span> EXHIBITS <span id="count"></span></span>
+    <nav class="nav" aria-label="Site">
+      <button type="button" data-page="about">About</button>
+      <span class="sep">&middot;</span>
+      <button type="button" class="rnd-link" id="rnd-open">R&amp;D</button>
+      <span class="sep">&middot;</span>
+      <button type="button" data-page="contact">Contact</button>
+    </nav>
+  </header>
+
+  <!-- The entrance: shown on a first visit, skipped for deep links -->
+  <div class="entrance" id="entrance" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+    <div class="placard">
+      <p class="placard-kicker" id="welcome-title">87ACTUAL <span class="sep">/</span> LAB</p>
+      <p class="welcome">
+        <span>Every piece here is built, in progress, or still a sketch on the wall.</span>
+        <span>Wander freely. Open whatever calls to you.</span>
+        <span>Take whatever inspires you.</span>
+      </p>
+      <p class="sig"><span>&mdash; Fear none, respect some.</span></p>
+      <button class="enter" id="enter" type="button">Enter</button>
+    </div>
+  </div>
+
+  <main id="map" aria-label="Map of builds. Select an exhibit to open it."></main>
+
+  <aside id="panel" class="panel" aria-hidden="true" aria-labelledby="panel-title"></aside>
+
+  <footer class="legend" aria-hidden="true">
+    <span><i class="dot exhibit"></i>Exhibit</span>
+    <span><i class="dot future"></i>Future</span>
+    <span><i class="dot concept"></i>Concept</span>
+    <span class="hint">Select a node to enter</span>
+  </footer>
+
+  <!-- The R&D room: a different building entirely -->
+  <section class="rnd" id="rnd" hidden aria-label="Research and development" role="dialog" aria-modal="true">
+    <canvas class="rnd-rain" id="rnd-rain" aria-hidden="true"></canvas>
+    <div class="rnd-grid" aria-hidden="true"></div>
+
+    <header class="hud-top">
+      <button class="hud-btn" id="rnd-close" type="button">&larr; Return to gallery</button>
+      <div class="hud-title">
+        <span class="blink">&#9632;</span> R&amp;D <span class="dim">//</span> STUDIO <span class="dim">//</span> HYPOTHETICAL
+      </div>
+      <div class="hud-meta">
+        <span>SIG <b>87</b></span>
+        <span>UTC <b id="rnd-clock">--:--:--</b></span>
+        <span>FILES <b id="rnd-count">00</b></span>
+      </div>
+    </header>
+
+    <div class="rnd-map" id="rnd-map"></div>
+
+    <aside class="codec" id="codec" aria-hidden="true"></aside>
+
+    <footer class="hud-foot" aria-hidden="true">
+      <span>SELECT A SYSTEM TO OPEN ITS FILE</span>
+      <span class="dim">ESC TO EXIT</span>
+    </footer>
+    <div class="scanlines" aria-hidden="true"></div>
+  </section>
+
+  <noscript>
+    <section class="fallback">
+      <h1>87Actual / Lab</h1>
+      <p>The map needs JavaScript. The exhibits are listed in <a href="data/exhibits.json">data/exhibits.json</a>.</p>
+    </section>
+  </noscript>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+{
+  "site": {
+    "about": {
+      "kicker": "The artist",
+      "title": "Artist statement",
+      "portrait": "img/portrait.jpg",
+      "lines": [
+        "New York born. Southern California raised.",
+        "Fearless, because that's the strength to protect and to dream.",
+        "I learned how systems get turned against people. Now I build the tools for everyone to protect themselves.",
+        "Where I come from, we bully the bully. We defend our neighbors.",
+        "Patriot. Systems thinker. Eternal dreamer.",
+        "No problem is unsolvable. Some are just unfinished."
+      ],
+      "passage": "Better to be a warrior in a garden than a gardener in a war."
+    },
+    "contact": {
+      "kicker": "The front desk",
+      "title": "Contact",
+      "lede": "No forms, no trackers. Reach out directly.",
+      "items": [
+        {
+          "label": "Email",
+          "value": "lab@symbrook.io",
+          "href": "mailto:lab@symbrook.io"
+        },
+        {
+          "label": "GitHub",
+          "value": "github.com/87Actual",
+          "href": "https://github.com/87Actual"
+        },
+        {
+          "label": "Signing key",
+          "value": "SHA256:add-your-fingerprint-here",
+          "href": ""
+        }
+      ]
+    }
+  },
+  "exhibits": [
+    {
+      "id": "museum",
+      "title": "The Museum",
+      "wing": "Infrastructure",
+      "status": "In progress",
+      "lede": "This site. Hand-written HTML and CSS with a D3 map, deployed by a pipeline on every merge.",
+      "problem": "Projects scattered across repos tell no story. Whoever reads my resume should see how the pieces connect.",
+      "architecture": "Static files in a GitHub repo. GitHub Actions checks the HTML and every link, then deploys to GitHub Pages behind lab.symbrook.io.",
+      "broke": "Write-up coming.",
+      "proves": "I can ship and maintain a live system: version control, pull requests, CI/CD, DNS, HTTPS."
+    },
+    {
+      "id": "stack",
+      "title": "Sovereign Lab Stack",
+      "wing": "Infrastructure",
+      "status": "Planned",
+      "lede": "A full platform on open tools, provisioned as code and rebuildable from nothing.",
+      "problem": "Most labs are clicked together once and can't be rebuilt. If it can't be rebuilt, it can't be trusted.",
+      "architecture": "k3s on the Aurora laptop. OpenTofu provisions it, Keycloak handles identity, OpenBao holds secrets, Wazuh watches everything.",
+      "broke": "Write-up coming.",
+      "proves": "I can build and recover a platform from scratch, as code."
+    },
+    {
+      "id": "pipeline",
+      "title": "Log-to-AI Pipeline",
+      "wing": "AI and data",
+      "status": "Planned",
+      "lede": "Logs flow into a local model that surfaces findings with cited evidence. A human verifies every one.",
+      "problem": "Analysts drown in logs. An AI that summarizes without evidence can't be trusted, and an attacker who controls log content can steer it.",
+      "architecture": "Wazuh alerts, batched with surrounding context, go to a local model. Findings come back in a fixed format citing log line IDs. Raw logs are kept separately.",
+      "broke": "Write-up coming.",
+      "proves": "AI that speeds up analysis without becoming a new attack surface."
+    },
+    {
+      "id": "responder",
+      "title": "Guarded Responder",
+      "wing": "Cyber",
+      "status": "Planned",
+      "lede": "Automated incident response, with a human in the loop where it counts.",
+      "problem": "Automation that can't be stopped becomes the attacker's tool.",
+      "architecture": "Reversible actions run automatically. High-impact actions wait for approval. A circuit breaker halts automation past a threshold. Every action has a tested undo.",
+      "broke": "Write-up coming.",
+      "proves": "Speed without losing control."
+    },
+    {
+      "id": "ground",
+      "title": "Ground Station and Debris Tracking",
+      "wing": "Space",
+      "status": "Planned",
+      "lede": "A SatNOGS station listening to the sky, plus orbit propagation and close-approach screening from the public catalog.",
+      "problem": "Space domain awareness usually lives behind classification. Public orbital data and open hardware make a real version buildable.",
+      "architecture": "Raspberry Pi, RTL-SDR and antenna on the SatNOGS network. Public catalog data screened for close approaches. Telemetry feeds the log-to-AI pipeline.",
+      "broke": "Write-up coming.",
+      "proves": "Space domain knowledge, end to end, on open tools."
+    },
+    {
+      "id": "edtech",
+      "title": "Ed Tech Platform",
+      "wing": "Ed tech",
+      "status": "Future",
+      "lede": "Technical education built around hands-on practice and scenario-based recall.",
+      "problem": "Memorization fades. Explaining a scenario in your own words sticks.",
+      "architecture": "Details coming.",
+      "broke": "Not started.",
+      "proves": "Details coming."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "git",
+      "label": "Git",
+      "blurb": "Version control: every change recorded, signed and reversible."
+    },
+    {
+      "id": "cicd",
+      "label": "CI/CD",
+      "blurb": "Every merge is checked and deployed automatically."
+    },
+    {
+      "id": "dns",
+      "label": "DNS",
+      "blurb": "How lab.symbrook.io finds its way to the site."
+    },
+    {
+      "id": "k8s",
+      "label": "Kubernetes",
+      "blurb": "Runs and heals containers across machines."
+    },
+    {
+      "id": "iac",
+      "label": "OpenTofu",
+      "blurb": "Infrastructure written as code, so it can be rebuilt."
+    },
+    {
+      "id": "idp",
+      "label": "Keycloak",
+      "blurb": "Identity and single sign-on."
+    },
+    {
+      "id": "secrets",
+      "label": "OpenBao",
+      "blurb": "Secrets kept out of code and rotated."
+    },
+    {
+      "id": "siem",
+      "label": "Wazuh",
+      "blurb": "Security monitoring: collects and correlates logs."
+    },
+    {
+      "id": "zt",
+      "label": "Zero trust",
+      "blurb": "Nothing is trusted by default, inside or out."
+    },
+    {
+      "id": "llm",
+      "label": "Local LLM",
+      "blurb": "A model that runs on my hardware; no data leaves."
+    },
+    {
+      "id": "pi",
+      "label": "Prompt injection",
+      "blurb": "Instructions hidden in data that try to steer a model."
+    },
+    {
+      "id": "cb",
+      "label": "Circuit breaker",
+      "blurb": "Stops automation when it acts too much, too fast."
+    },
+    {
+      "id": "rollback",
+      "label": "Rollback",
+      "blurb": "Every automated action has a tested undo."
+    },
+    {
+      "id": "satnogs",
+      "label": "SatNOGS",
+      "blurb": "Open global network of satellite ground stations."
+    },
+    {
+      "id": "sdr",
+      "label": "SDR",
+      "blurb": "Software-defined radio: the receiver is mostly code."
+    },
+    {
+      "id": "orbits",
+      "label": "Orbit propagation",
+      "blurb": "Predicting where an object will be from where it was."
+    },
+    {
+      "id": "recall",
+      "label": "Retrieval practice",
+      "blurb": "Learning by explaining, not rereading."
+    }
+  ],
+  "links": [
+    [
+      "museum",
+      "git"
+    ],
+    [
+      "museum",
+      "cicd"
+    ],
+    [
+      "museum",
+      "dns"
+    ],
+    [
+      "stack",
+      "k8s"
+    ],
+    [
+      "stack",
+      "iac"
+    ],
+    [
+      "stack",
+      "idp"
+    ],
+    [
+      "stack",
+      "secrets"
+    ],
+    [
+      "stack",
+      "siem"
+    ],
+    [
+      "stack",
+      "zt"
+    ],
+    [
+      "pipeline",
+      "siem"
+    ],
+    [
+      "pipeline",
+      "llm"
+    ],
+    [
+      "pipeline",
+      "pi"
+    ],
+    [
+      "pipeline",
+      "stack"
+    ],
+    [
+      "responder",
+      "cb"
+    ],
+    [
+      "responder",
+      "rollback"
+    ],
+    [
+      "responder",
+      "siem"
+    ],
+    [
+      "responder",
+      "zt"
+    ],
+    [
+      "responder",
+      "pipeline"
+    ],
+    [
+      "ground",
+      "satnogs"
+    ],
+    [
+      "ground",
+      "sdr"
+    ],
+    [
+      "ground",
+      "orbits"
+    ],
+    [
+      "ground",
+      "pipeline"
+    ],
+    [
+      "edtech",
+      "recall"
+    ],
+    [
+      "edtech",
+      "museum"
+    ]
+  ],
+  "research": [
+    {
+      "id": "be-water",
+      "code": "BW-01",
+      "title": "Be Water",
+      "maturity": "Speculative",
+      "abstract": "An AI architecture where knowledge changes state like water: frozen where it must never change, fluid where work happens, tidal where context comes and goes.",
+      "hypothesis": "Weights organized into three tiers (ice, sludge, tide), with proven patterns hardening into permanent pathways, can cut compute while keeping a human gate on what becomes permanent.",
+      "approach": "Grade every claim Established, Plausible or Speculative. Test the claims that can run on a laptop first: a functional (KAN-style) layer swap and checkpoint restoration.",
+      "questions": "How does a pattern harden without overwriting what is already frozen? Positioned against continual-learning work such as Elastic Weight Consolidation.",
+      "repo": "https://github.com/87Actual/be-water",
+      "moons": [
+        "Ice: frozen tier",
+        "Sludge: working tier",
+        "Tide: ambient tier",
+        "Crystallization",
+        "Checkpoints"
+      ]
+    },
+    {
+      "id": "sentinel-os",
+      "code": "SN-02",
+      "title": "Sentinel OS",
+      "maturity": "Speculative",
+      "abstract": "A Linux distribution built from Fedora.",
+      "hypothesis": "Details classified. Briefing pending.",
+      "approach": "Details classified. Briefing pending.",
+      "questions": "Details classified. Briefing pending.",
+      "repo": "https://github.com/87Actual/sentinel-os",
+      "moons": [
+        "Fedora base",
+        "[REDACTED]"
+      ]
+    }
+  ]
+}
