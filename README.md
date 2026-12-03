@@ -1,6 +1,6 @@
 # 87Actual / Lab
 
-The museum: a map of everything I'm building, live at **lab.symbrook.io**.
+The museum: a map of everything I'm building, live at [lab.symbrook.io](https://lab.symbrook.io).
 
 - **Gallery**: builds, as a D3 map. Select an exhibit to open its write-up.
 - **R&D**: the studio in the back. Hypothetical work, graded Established / Plausible / Speculative, each linked to its own repo.
@@ -18,11 +18,3 @@ js/rnd.js           R&D star map
 data/exhibits.json  all the words: edit this, not the code
 img/                portrait and images
 ```
-
-## Run it locally
-
-```
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data file.)
