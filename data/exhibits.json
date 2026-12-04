@@ -30,7 +30,7 @@
         },
         {
           "label": "Signing key",
-          "value": "SHA256:add-your-fingerprint-here",
+          "value": "SHA256:WDfb3rTA5YwFyS9ZngX2NayVgp1HQYl30IgPzN67am4",
           "href": ""
         }
       ]
@@ -309,18 +309,22 @@
       ]
     },
     {
-      "id": "sentinel-os",
-      "code": "SN-02",
-      "title": "Sentinel OS",
+      "id": "sofrito",
+      "code": "SF-02",
+      "title": "Sofrito",
       "maturity": "Speculative",
-      "abstract": "A Linux distribution built from Fedora.",
-      "hypothesis": "Details classified. Briefing pending.",
-      "approach": "Details classified. Briefing pending.",
-      "questions": "Details classified. Briefing pending.",
-      "repo": "https://github.com/87Actual/sentinel-os",
+      "abstract": "A Linux distribution on Fedora Atomic that explains itself: every service visible, scored for exposure and reversible, with AI as an optional, capability-limited layer, never a dependency. Named for the base of Puerto Rican cooking: simple, open ingredients that only become the dish in the hands of the cook.",
+      "hypothesis": "An operating system can be transparent and still safe for non-experts if every service is described in plain language, scored for exposure, and changed only through reversible actions. AI can help with that work only through capabilities the owner grants explicitly (least privilege, Saltzer and Schroeder 1975; capability-based security, Dennis and Van Horn 1966).",
+      "approach": "A signed, read-only Fedora Atomic image built with Universal Blue and BlueBuild, on KDE Plasma. A Rust harness exposes system state over D-Bus: services, per-service network accounting and systemd-analyze security. Apps run in Flatpak sandboxes or microVMs. Profiles (Local only, Standard, Exploratory) set firewall and service policy. Reviewed service docs ship read-only, and every change is snapshotted with a one-step undo.",
+      "questions": "How should exposure be scored so one number means the same thing across very different services? How narrow can AI capabilities be (per call, per file, per session) and still be useful? Which apps ship by default and which come from Flathub, with no paid placement? How are signed updates verified and rolled back without the owner noticing breakage?",
+      "repo": "",
       "moons": [
-        "Fedora base",
-        "[REDACTED]"
+        "Fedora Atomic",
+        "Rust harness",
+        "Sandboxes",
+        "Profiles",
+        "One-step undo",
+        "AI layer [REDACTED]"
       ]
     }
   ]
