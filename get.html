@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download &amp; Editions | SYM/BRK</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="uswds-banner">
+    <details>
+      <summary class="container">
+        <span class="uswds-banner__flag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Verified SYM/BRK Downloads
+        </span>
+        <span>One-time ownership · Free forever Community editions · SHA-256 &amp; SBOM on every release</span>
+        <span class="uswds-banner__toggle">Verification details ⌄</span>
+      </summary>
+      <div class="uswds-banner__panel">
+        <div class="container uswds-banner__grid">
+          <div class="uswds-banner__item">
+            <span class="uswds-banner__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Zero account required for Free downloads</strong>
+              <p>Grab Community binaries directly without handing over an email address or credit card.</p>
+            </div>
+          </div>
+          <div class="uswds-banner__item">
+            <span class="uswds-banner__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Signed with SYM/BRK Release Key</strong>
+              <p>Fingerprint: <code>SHA256:WDfb3rTA5YwFyS9ZngX2NayVgp1HQYl30IgPzN67am4</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="wordmark" aria-label="SYM/BRK Home">
+        <span>SYM</span><span class="slash" aria-hidden="true">/</span><span>BRK</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Company</a>
+        <a id="nav-product-link" href="product.html?p=ermias">Products</a>
+        <a href="free.html">Free Gallery</a>
+        <a href="osym.html">OSYM</a>
+        <a href="security.html">Security Ledger</a>
+        <a href="https://lab.symbrook.io/" target="_blank" rel="noopener">Lab ↗</a>
+      </nav>
+      <div class="site-header__actions">
+        <a id="back-overview-btn" href="product.html?p=ermias" class="btn btn--outline-light btn--sm">← Product Overview</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Zorin /os/download/ Inspired Centered Trust Header -->
+    <section class="get-hero">
+      <div class="container">
+        <div class="product-switcher" aria-label="Switch product download page" style="margin-block-end: 1.25rem;">
+          <a href="get.html?p=ermias" data-switch="ermias">Ermias</a>
+          <a href="get.html?p=codemas" data-switch="codemas">CodeMas</a>
+          <a href="get.html?p=dirtysocs" data-switch="dirtysocs">DirtySOCS</a>
+        </div>
+        <div>
+          <span id="get-badge" class="badge badge--hunter">Verified Release · SHA-256 Signed</span>
+        </div>
+        <h1 id="get-title">Get Ermias</h1>
+        <p id="get-subtitle">
+          Try the Free edition effortlessly—when it proves itself on your machine, pay once to own Pro forever. No forced annual subscriptions.
+        </p>
+      </div>
+    </section>
+
+    <section class="band band--vanilla" style="padding-block-start: 1rem;">
+      <div class="container">
+        <!-- Featured One-Time Pro Card -->
+        <article class="pro-featured-card">
+          <div>
+            <span id="pro-tag" class="badge badge--dark-gold">One-Time Purchase · Own v1.x Forever</span>
+            <h2 id="pro-name">Ermias Pro</h2>
+            <p id="pro-summary"></p>
+            <ul id="pro-bullets" class="feature-checklist" style="color: var(--vanilla);"></ul>
+          </div>
+
+          <div class="pro-price-box">
+            <div class="pro-price-box__row">
+              <span class="mono" style="font-size: 0.72rem; color: rgba(246,242,233,0.72); text-transform: uppercase; letter-spacing: 0.08em;">Pay Once · Own v1.x</span>
+              <span id="pro-monthly-badge" class="badge badge--dark-gold">$14/mo alt</span>
+            </div>
+            <div id="pro-price" class="pro-price-box__amount">$49</div>
+            <div id="pro-cadence" class="pro-price-box__note"></div>
+            <button id="open-checkout-btn" type="button" class="btn btn--primary">Buy Once — Own Forever →</button>
+            <div class="anti-sub-note">
+              <strong>Why one-time pricing?</strong> <span id="pro-anti-sub"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Zorin-Style Two Side-by-Side Free / Source Cards -->
+        <div class="free-editions-grid">
+          <article class="edition-card edition-card--free">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span id="free-tag" class="badge badge--hunter">Free Forever · Community</span>
+              <span class="edition-price-tag">$0</span>
+            </div>
+            <h3 id="free-name">Ermias Community</h3>
+            <p id="free-summary"></p>
+            <div>
+              <button id="open-download-btn" type="button" class="btn btn--hunter">Download Free (No Account) →</button>
+            </div>
+          </article>
+
+          <article class="edition-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span id="source-tag" class="badge badge--slate">GitHub · Auditable</span>
+              <span class="edition-price-tag" style="color: var(--navy-900);">Source</span>
+            </div>
+            <h3 id="source-name">Build from Source</h3>
+            <p id="source-summary"></p>
+            <div>
+              <a id="source-repo-btn" href="https://github.com/87Actual" target="_blank" rel="noopener" class="btn btn--outline-light">Open Repository ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Zorin + Talos Edition Comparison Table -->
+        <div>
+          <p class="eyebrow">Compare Editions</p>
+          <h2 style="margin: 0 0 1.25rem; font-size: 1.8rem; letter-spacing: -0.025em; color: var(--navy-900);">One codebase. Zero dark patterns.</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col" id="col-pro">Pro (One-Time)</th>
+                  <th scope="col" id="col-free">Community (Free)</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody id="compare-body"></tbody>
+            </table>
+          </div>
+
+          <div class="uswds-summary-box uswds-summary-box--hunter" style="margin-block-start: 1.5rem;">
+            <h3>SYM/BRK Guarantee: Security Is Never Paywalled</h3>
+            <p>Core local privacy, offline execution, SHA-256 verification, and fail-closed security gates ship identically across Free and Pro editions. Paid tiers fund signed installers, convenience updates, and continued independent engineering.</p>
+          </div>
+        </div>
+
+        <!-- Zorin-Style Verification & Archive Strip -->
+        <div class="verify-strip">
+          <div>
+            <strong style="color: var(--navy-900);">Verify before you run.</strong>
+            <div class="mono" style="font-size: 0.78rem; color: var(--navy-600); margin-top: 0.25rem; word-break: break-all;">
+              Signing key: SHA256:WDfb3rTA5YwFyS9ZngX2NayVgp1HQYl30IgPzN67am4
+            </div>
+          </div>
+          <div class="verify-strip__links">
+            <button id="open-checksums-btn" type="button" class="btn btn--outline-light btn--sm">SHA-256 &amp; SBOM</button>
+            <a href="security.html">CISA Security Ledger</a>
+            <a id="verify-repo-link" href="https://github.com/87Actual" target="_blank" rel="noopener">Releases Archive ↗</a>
+            <a href="free.html">Free Gallery</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog closedby="any"> — Free Download & Checksum Modal -->
+  <dialog id="download-dialog" class="sym-dialog" closedby="any" aria-labelledby="download-dialog-title">
+    <div class="sym-dialog__header">
+      <div>
+        <span class="badge badge--hunter" style="margin-bottom: 0.35rem;">Verified Downloads · Zero Account</span>
+        <h1 id="download-dialog-title" class="sym-dialog__title">Download Free Build</h1>
+      </div>
+      <form method="dialog">
+        <button class="sym-dialog__close" aria-label="Close download modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="sym-dialog__body">
+      <p style="margin: 0; font-size: 0.92rem; color: var(--navy-600);">
+        Pick your platform below. Verify every binary against its SHA-256 digest and CycloneDX SBOM using the steps on our <a href="security.html#verify" style="color:var(--burgundy-700); text-decoration:underline;">Security Ledger</a>.
+      </p>
+      <div id="download-list" style="display: grid; gap: 0.75rem;"></div>
+    </div>
+    <div class="sym-dialog__footer">
+      <form method="dialog">
+        <button class="btn btn--outline-light btn--sm" autofocus>Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog closedby="any"> — One-Time Checkout Preview Modal -->
+  <dialog id="checkout-dialog" class="sym-dialog" closedby="any" aria-labelledby="checkout-dialog-title">
+    <div class="sym-dialog__header">
+      <div>
+        <span class="badge badge--gold" style="margin-bottom: 0.35rem;">One-Time Purchase Checkout</span>
+        <h1 id="checkout-dialog-title" class="sym-dialog__title">Buy Once — Own Forever</h1>
+      </div>
+      <form method="dialog">
+        <button class="sym-dialog__close" aria-label="Close checkout modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="sym-dialog__body">
+      <p style="margin: 0; font-size: 0.94rem; color: var(--navy-600);">
+        Paste your live <strong>Polar.sh</strong> or <strong>Lemon Squeezy</strong> one-time checkout link into <code>js/catalog.js</code> (<code>proCheckoutUrl</code>) and this button opens a seamless hosted overlay—handling global VAT/sales tax, instant license-key generation, and permanent download access automatically.
+      </p>
+      <div class="spec-box">
+        <div><strong>PRODUCT:</strong> <span id="checkout-product-name"></span></div>
+        <div><strong>ONE-TIME PRICE:</strong> <span id="checkout-price"></span></div>
+        <div><strong>OPTIONAL MONTHLY ALT:</strong> <span id="checkout-monthly"></span></div>
+        <div><strong>DELIVERY:</strong> License Key + Signed Binary + CycloneDX SBOM + Update Portal</div>
+      </div>
+    </div>
+    <div class="sym-dialog__footer">
+      <form method="dialog">
+        <button class="btn btn--outline-light btn--sm" autofocus>Close Preview</button>
+      </form>
+      <a href="security.html" class="btn btn--navy btn--sm">Read Security Ledger</a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="margin-block-start: 0; padding-block-start: 0; border: 0;">
+        <span class="wordmark wordmark--on-dark">SYM<span class="slash">/</span>BRK</span>
+        <span>
+          <a href="index.html">Company</a> ·
+          <a href="product.html?p=ermias">Products</a> ·
+          <a href="free.html">Free Gallery</a> ·
+          <a href="osym.html">OSYM</a> ·
+          <a href="security.html">Security Ledger</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const p = window.SYMBRK_UI.getSelectedProduct();
+      const e = p.editions;
+      const esc = window.SYMBRK_UI.escapeHtml;
+
+      document.title = `Get ${p.name} | SYM/BRK`;
+      document.getElementById("nav-product-link").href = `product.html?p=${p.slug}`;
+      document.getElementById("back-overview-btn").href = `product.html?p=${p.slug}`;
+      document.getElementById("verify-repo-link").href = `${p.repoUrl}/releases`;
+      document.getElementById("source-repo-btn").href = p.repoUrl;
+
+      document.querySelectorAll("[data-switch]").forEach((link) => {
+        if (link.getAttribute("data-switch") === p.slug) {
+          link.setAttribute("aria-current", "page");
+        }
+      });
+
+      document.getElementById("get-badge").textContent = `${p.version} · ${p.releaseDate} · SHA-256 Signed`;
+      document.getElementById("get-title").textContent = `Get ${p.name}`;
+
+      document.getElementById("pro-tag").textContent = e.proTag;
+      document.getElementById("pro-name").textContent = e.proName;
+      document.getElementById("pro-summary").textContent = e.proSummary;
+      document.getElementById("pro-price").textContent = e.proPrice;
+      document.getElementById("pro-cadence").textContent = e.proPriceNote;
+      document.getElementById("pro-monthly-badge").textContent = e.proMonthlyAlt;
+      document.getElementById("pro-anti-sub").textContent = e.proAntiSubCopy;
+      document.getElementById("pro-bullets").innerHTML = e.proBullets
+        .map((b) => `<li style="color:var(--vanilla);">${esc(b)}</li>`)
+        .join("");
+
+      document.getElementById("free-tag").textContent = e.freeTag;
+      document.getElementById("free-name").textContent = e.freeName;
+      document.getElementById("free-summary").textContent = e.freeSummary;
+
+      document.getElementById("source-tag").textContent = e.sourceTag;
+      document.getElementById("source-name").textContent = e.sourceName;
+      document.getElementById("source-summary").textContent = e.sourceSummary;
+
+      document.getElementById("col-pro").textContent = `${e.proName} (One-Time)`;
+      document.getElementById("col-free").textContent = e.freeName;
+
+      document.getElementById("compare-body").innerHTML = e.compareRows
+        .map(([label, pro, free, src]) => `
+          <tr>
+            <td>${esc(label)}</td>
+            <td class="${pro ? "check" : "dash"}">${pro ? "✓ Included" : "—"}</td>
+            <td class="${free ? "check" : "dash"}">${free ? "✓ Included" : "—"}</td>
+            <td class="${src ? "check" : "dash"}">${src ? "✓ Included" : "—"}</td>
+          </tr>
+        `)
+        .join("");
+
+      document.getElementById("download-dialog-title").textContent = `Download ${e.freeName} (${p.version})`;
+      document.getElementById("download-list").innerHTML = e.downloads
+        .map((d) => `
+          <div class="download-option">
+            <div>
+              <strong style="color:var(--navy-900);">${esc(d.label)}</strong>
+              <div style="font-size:0.82rem; color:var(--navy-600);">${esc(d.size)}</div>
+            </div>
+            <button type="button" class="btn btn--hunter btn--sm" data-copy="${esc(d.sha)}">Copy SHA-256</button>
+            <div class="checksum-box" style="inline-size:100%;">sha256: ${esc(d.sha)}</div>
+          </div>
+        `)
+        .join("");
+
+      document.getElementById("checkout-product-name").textContent = `${e.proName} (${p.version})`;
+      document.getElementById("checkout-price").textContent = `${e.proPrice} — ${e.proPriceNote}`;
+      document.getElementById("checkout-monthly").textContent = e.proMonthlyAlt;
+
+      const downloadDialog = document.getElementById("download-dialog");
+      const checkoutDialog = document.getElementById("checkout-dialog");
+
+      document.getElementById("open-download-btn").addEventListener("click", () => downloadDialog.showModal());
+      document.getElementById("open-checksums-btn").addEventListener("click", () => downloadDialog.showModal());
+      document.getElementById("open-checkout-btn").addEventListener("click", () => {
+        if (e.proCheckoutUrl) {
+          window.open(e.proCheckoutUrl, "_blank", "noopener");
+        } else {
+          checkoutDialog.showModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

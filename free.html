@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Gallery | SYM/BRK</title>
+  <meta name="description" content="Browse SYM/BRK free web apps, local desktop tools, security audits, and R&D prototypes.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body class="gallery-page">
+  <!-- Spotify-Inspired Dark App Top Bar with Crisp SVG Icons -->
+  <header class="gallery-topbar">
+    <div class="gallery-topbar__brand">
+      <a href="index.html" class="wordmark wordmark--on-dark" aria-label="SYM/BRK Company Home">
+        <span>SYM</span><span class="slash" aria-hidden="true">/</span><span>BRK</span>
+      </a>
+      <a href="index.html" class="gallery-home-pill" aria-label="Back to Symbrook Home">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+      </a>
+    </div>
+
+    <search>
+      <div class="gallery-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-400)" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <label for="gallery-search-input" class="sr-only">Search free tools, apps, and audits</label>
+        <input
+          id="gallery-search-input"
+          type="search"
+          placeholder="What do you want to run, download, or inspect?"
+          autocomplete="off"
+        >
+      </div>
+    </search>
+
+    <nav class="gallery-topbar__links" aria-label="Gallery navigation">
+      <a href="product.html?p=ermias">Products</a>
+      <a href="osym.html">OSYM</a>
+      <a href="security.html">Security Ledger</a>
+      <a href="https://lab.symbrook.io/" target="_blank" rel="noopener">Lab ↗</a>
+      <a href="get.html?p=ermias" class="btn btn--vanilla btn--sm">Store</a>
+    </nav>
+  </header>
+
+  <div class="gallery-workspace">
+    <aside class="gallery-sidebar" aria-label="Toolkit filters">
+      <section class="sidebar-panel">
+        <h2>Your Toolkit</h2>
+        <div id="filter-nav" class="filter-nav" role="group" aria-label="Filter by category"></div>
+      </section>
+
+      <section class="sidebar-panel">
+        <div class="sidebar-card">
+          <h3>Verify every build</h3>
+          <p>Every binary and release ships with SHA-256 digests and CycloneDX SBOMs signed under the SYM/BRK key.</p>
+          <div>
+            <button type="button" class="btn btn--vanilla btn--sm" data-copy="SHA256:WDfb3rTA5YwFyS9ZngX2NayVgp1HQYl30IgPzN67am4">
+              Copy Signing Key
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>Enter the R&amp;D Lab</h3>
+          <p>Explore experimental builds, the graffiti museum map, and speculative dossiers.</p>
+          <div>
+            <a href="https://lab.symbrook.io/" target="_blank" rel="noopener" class="btn btn--outline-dark btn--sm">
+              Open lab.symbrook.io ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="gallery-feed">
+      <div class="gallery-hero-strip">
+        <div>
+          <span class="badge badge--dark-hunter">Free Forever · Zero Login Wall</span>
+          <h1>SYM/BRK Free Gallery</h1>
+          <p>Launch browser apps, grab local-first tools, and read our CISA-aligned security audits.</p>
+        </div>
+        <span id="result-count" class="mono" style="font-size: 0.78rem; color: var(--gold-400);"></span>
+      </div>
+
+      <div id="shelves-root" style="display: grid; gap: 2.25rem;"></div>
+    </main>
+  </div>
+
+  <!-- Spotify-Inspired Sticky Bottom Conversion Banner -->
+  <aside class="gallery-bottom-bar" aria-label="Symbrook Store banner">
+    <div class="gallery-bottom-bar__text">
+      <span class="gallery-bottom-bar__kicker">SYM/BRK Store · One-Time Ownership</span>
+      <span class="gallery-bottom-bar__copy">Love the free tools? Buy Pro once for signed installers &amp; updates—zero annual subscriptions.</span>
+    </div>
+    <a href="get.html?p=ermias" class="btn btn--vanilla btn--sm">Explore Editions &amp; Store</a>
+  </aside>
+
+  <!-- Native <dialog closedby="any"> Quick Launch Modal -->
+  <dialog id="gallery-dialog" class="sym-dialog" closedby="any" aria-labelledby="gallery-dialog-title">
+    <div class="sym-dialog__header">
+      <div>
+        <span id="gd-category" class="badge badge--hunter" style="margin-bottom: 0.35rem;">Free Tool</span>
+        <h1 id="gallery-dialog-title" class="sym-dialog__title">Tool Title</h1>
+      </div>
+      <form method="dialog">
+        <button class="sym-dialog__close" aria-label="Close tool details">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="sym-dialog__body">
+      <div id="gd-thumb-wrap" hidden>
+        <img id="gd-thumb" src="" alt="" style="inline-size:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; border-radius:var(--radius-md); border:1px solid var(--slate-border);">
+      </div>
+      <p id="gd-summary" style="margin: 0; color: var(--navy-600);"></p>
+      <div id="gd-tags" style="display: flex; flex-wrap: wrap; gap: 0.45rem;"></div>
+      <div class="spec-box">
+        <div><strong>NOTES:</strong> <span id="gd-note"></span></div>
+      </div>
+    </div>
+    <div class="sym-dialog__footer">
+      <form method="dialog">
+        <button class="btn btn--outline-light btn--sm" autofocus>Close</button>
+      </form>
+      <a id="gd-secondary" href="#" class="btn btn--navy btn--sm">Learn More</a>
+      <a id="gd-primary" href="#" class="btn btn--primary btn--sm">Launch →</a>
+    </div>
+  </dialog>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const items = window.SYMBRK_FREE_GALLERY;
+      const esc = window.SYMBRK_UI.escapeHtml;
+
+      const shelvesMeta = [
+        { id: "browser", title: "Launch in Browser", subtitle: "Zero install · Runs locally" },
+        { id: "desktop", title: "Desktop & Linux Tools", subtitle: "Local-first binaries & CLIs" },
+        { id: "security", title: "Security Audits & Dossiers", subtitle: "Self-tested in the open" },
+        { id: "lab", title: "From the R&D Lab", subtitle: "Speculative tracks on lab.symbrook.io" }
+      ];
+
+      let activeShelf = "all";
+      let query = "";
+
+      const accentPalettes = {
+        burgundy: "linear-gradient(145deg, #7C1D2E 0%, #3E0D17 100%)",
+        hunter: "linear-gradient(145deg, #1B4332 0%, #0E261C 100%)",
+        navy: "linear-gradient(145deg, #1C3354 0%, #0A1423 100%)",
+        gold: "linear-gradient(145deg, #916D1C 0%, #3D2D0A 100%)"
+      };
+
+      const playSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>`;
+
+      function renderFilters() {
+        const counts = { all: items.length };
+        shelvesMeta.forEach((s) => {
+          counts[s.id] = items.filter((i) => i.shelf === s.id).length;
+        });
+
+        const buttons = [
+          { id: "all", label: "All Free" },
+          ...shelvesMeta.map((s) => ({ id: s.id, label: s.title }))
+        ];
+
+        const nav = document.getElementById("filter-nav");
+        nav.innerHTML = buttons
+          .map((b) => `
+            <button
+              type="button"
+              class="filter-btn"
+              data-shelf="${esc(b.id)}"
+              aria-pressed="${activeShelf === b.id ? "true" : "false"}"
+            >
+              <span>${esc(b.label)}</span>
+              <span class="filter-count">${counts[b.id]}</span>
+            </button>
+          `)
+          .join("");
+      }
+
+      function renderArt(item) {
+        if (item.thumb) {
+          return `
+            <div class="media-card__art" style="background: var(--navy-950);">
+              <img src="${esc(item.thumb)}" alt="" style="inline-size:100%; block-size:100%; object-fit:cover; object-position:top center;" loading="lazy">
+              <span class="media-card__play" aria-hidden="true">${playSvg}</span>
+            </div>
+          `;
+        }
+        const bg = accentPalettes[item.accent] || accentPalettes.navy;
+        return `
+          <div class="media-card__art" style="background: ${bg};">
+            <svg viewBox="0 0 180 180" width="180" height="180" aria-hidden="true">
+              <circle cx="90" cy="90" r="64" fill="none" stroke="#F6F2E9" stroke-opacity="0.16" stroke-width="1.2" />
+              <circle cx="90" cy="90" r="44" fill="none" stroke="#C59B38" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 5" />
+              <line x1="112" y1="42" x2="68" y2="138" stroke="#C59B38" stroke-opacity="0.55" stroke-width="2" />
+              <text x="90" y="99" text-anchor="middle" fill="#F6F2E9" font-family="JetBrains Mono, monospace" font-weight="800" font-size="34" letter-spacing="3">${esc(item.monogram)}</text>
+            </svg>
+            <span class="media-card__play" aria-hidden="true">${playSvg}</span>
+          </div>
+        `;
+      }
+
+      function renderShelves() {
+        const q = query.trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          const matchesShelf = activeShelf === "all" || item.shelf === activeShelf;
+          if (!matchesShelf) return false;
+          if (!q) return true;
+          const haystack = `${item.title} ${item.summary} ${item.category} ${item.tags.join(" ")}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        document.getElementById("result-count").textContent = `${filtered.length} FREE ${filtered.length === 1 ? "ITEM" : "ITEMS"}`;
+        const root = document.getElementById("shelves-root");
+
+        if (filtered.length === 0) {
+          root.innerHTML = `<div class="empty-state">No free items match "<strong>${esc(query)}</strong>". Try clearing your search or selecting "All Free".</div>`;
+          return;
+        }
+
+        const shelvesToShow = activeShelf === "all"
+          ? shelvesMeta.filter((s) => filtered.some((i) => i.shelf === s.id))
+          : shelvesMeta.filter((s) => s.id === activeShelf);
+
+        root.innerHTML = shelvesToShow
+          .map((shelf) => {
+            const shelfItems = filtered.filter((i) => i.shelf === shelf.id);
+            return `
+              <section aria-labelledby="shelf-${esc(shelf.id)}">
+                <div class="shelf-header">
+                  <h2 id="shelf-${esc(shelf.id)}">${esc(shelf.title)}</h2>
+                  <span class="shelf-header__meta">${esc(shelf.subtitle)}</span>
+                </div>
+                <div class="shelf-grid">
+                  ${shelfItems.map((item) => `
+                    <button type="button" class="media-card" data-item-id="${esc(item.id)}">
+                      ${renderArt(item)}
+                      <h3 class="media-card__title">${esc(item.title)}</h3>
+                      <div>
+                        <p class="media-card__desc">${esc(item.summary)}</p>
+                        <div class="media-card__tags">
+                          ${item.tags.map((t, idx) => `<span class="tag-tiny ${idx === 0 ? `tag-tiny--${esc(item.badgeTone)}` : ""}">${esc(t)}</span>`).join("")}
+                        </div>
+                      </div>
+                    </button>
+                  `).join("")}
+                </div>
+              </section>
+            `;
+          })
+          .join("");
+      }
+
+      document.getElementById("filter-nav").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-shelf]");
+        if (!btn) return;
+        activeShelf = btn.getAttribute("data-shelf");
+        renderFilters();
+        renderShelves();
+      });
+
+      document.getElementById("gallery-search-input").addEventListener("input", (e) => {
+        query = e.target.value;
+        renderShelves();
+      });
+
+      const dialog = document.getElementById("gallery-dialog");
+      document.getElementById("shelves-root").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-item-id]");
+        if (!card) return;
+        const item = items.find((i) => i.id === card.getAttribute("data-item-id"));
+        if (!item) return;
+
+        document.getElementById("gd-category").textContent = item.category;
+        document.getElementById("gallery-dialog-title").textContent = item.title;
+        document.getElementById("gd-summary").textContent = item.summary;
+        document.getElementById("gd-note").textContent = item.note;
+        document.getElementById("gd-tags").innerHTML = item.tags
+          .map((t) => `<span class="badge badge--slate">${esc(t)}</span>`)
+          .join("");
+
+        const thumbWrap = document.getElementById("gd-thumb-wrap");
+        const thumbImg = document.getElementById("gd-thumb");
+        if (item.thumb) {
+          thumbImg.src = item.thumb;
+          thumbImg.alt = `${item.title} screenshot`;
+          thumbWrap.hidden = false;
+        } else {
+          thumbWrap.hidden = true;
+        }
+
+        const primary = document.getElementById("gd-primary");
+        primary.textContent = `${item.actionLabel} →`;
+        primary.href = item.primaryHref;
+        primary.target = item.primaryHref.startsWith("http") ? "_blank" : "_self";
+        primary.rel = item.primaryHref.startsWith("http") ? "noopener" : "";
+
+        const secondary = document.getElementById("gd-secondary");
+        secondary.textContent = item.secondaryLabel;
+        secondary.href = item.secondaryHref;
+        secondary.target = item.secondaryHref.startsWith("http") ? "_blank" : "_self";
+        secondary.rel = item.secondaryHref.startsWith("http") ? "noopener" : "";
+
+        dialog.showModal();
+      });
+
+      renderFilters();
+      renderShelves();
+    })();
+  </script>
+</body>
+</html>

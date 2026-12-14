@@ -1,0 +1,47 @@
+name: OSYM Daily CISA KEV Scout
+
+on:
+  schedule:
+    # Runs daily at 14:00 UTC (07:00 Pacific)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  scout-kev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run OSYM CISA KEV Scout
+        env:
+          # Optional: add your private ntfy.sh topic URL in GitHub Repo Secrets
+          OSYM_NTFY_URL: ${{ secrets.OSYM_NTFY_URL }}
+        run: python3 scripts/osym_scout.py
+
+      - name: Open draft GitHub Issue when new KEV items appear
+        if: hashFiles('data/osym-latest-draft.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          gh issue create \
+            --title "OSYM Draft: New CISA KEV Signal ($DATE)" \
+            --body-file data/osym-latest-draft.md \
+            --label "osym-draft" || \
+          gh issue create \
+            --title "OSYM Draft: New CISA KEV Signal ($DATE)" \
+            --body-file data/osym-latest-draft.md
+
+      - name: Commit updated seen state
+        run: |
+          rm -f data/osym-latest-draft.md
+          git config user.name "symbrk-osym-scout[bot]"
+          git config user.email "bot@symbrook.io"
+          git add data/osym-seen.json
+          git diff --cached --quiet || git commit -m "chore(osym): update CISA KEV seen state"
+          git push

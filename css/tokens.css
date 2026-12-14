@@ -1,0 +1,742 @@
+/* ==========================================================================
+   SYM/BRK — Official Brand Color Tokens & Premium Design System
+   Palette: Burgundy, Gold, Hunter Green, Navy Blue, Vanilla, Light Slate
+   Aesthetic: Apple studio finish + USWDS civic clarity + Zorin/Talos authority
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* Light surfaces (Vanilla & Light Slate instead of pure white) */
+  --vanilla: #f6f2e9;
+  --vanilla-elevated: #fbf8f2;
+  --vanilla-deep: #ece6d8;
+  --slate-light: #e6ecf1;
+  --slate-subtle: #eff3f6;
+  --slate-border: #ccd6e0;
+  --slate-muted: #55667a;
+
+  /* Navy Blue (Primary dark authority & light-mode ink) */
+  --navy-950: #091322;
+  --navy-900: #101f35;
+  --navy-850: #162944;
+  --navy-800: #1d3557;
+  --navy-700: #29466e;
+  --navy-600: #3c5474;
+  --navy-border: rgba(246, 242, 233, 0.13);
+  --navy-hairline: rgba(246, 242, 233, 0.08);
+
+  /* Burgundy (Primary brand CTA & architectural signature accent) */
+  --burgundy-700: #7c1d2e;
+  --burgundy-800: #5f1321;
+  --burgundy-600: #99263b;
+  --burgundy-100: #f3e2e5;
+
+  /* Hunter Green (Trust, verified builds, checkmarks, free/open signals) */
+  --hunter-800: #1b4332;
+  --hunter-700: #245943;
+  --hunter-600: #2f7558;
+  --hunter-100: #dfede6;
+
+  /* Gold (Precision highlights, Pro framing, restrained hairlines) */
+  --gold-500: #c59b38;
+  --gold-400: #ddb85c;
+  --gold-600: #8e6918;
+  --gold-100: #f5ecd5;
+
+  /* Semantic roles */
+  --bg: var(--vanilla);
+  --surface: var(--vanilla-elevated);
+  --surface-alt: var(--slate-light);
+  --ink: var(--navy-900);
+  --ink-muted: var(--navy-600);
+  --border: var(--slate-border);
+
+  /* Typography (USWDS Public Sans + JetBrains Mono) */
+  --font-sans: "Public Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Studio geometry & layered elevation */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+  --shadow-xs: 0 1px 2px rgba(16, 31, 53, 0.05);
+  --shadow-sm: 0 2px 6px rgba(16, 31, 53, 0.05), 0 10px 24px rgba(16, 31, 53, 0.05);
+  --shadow-md: 0 4px 12px rgba(16, 31, 53, 0.07), 0 18px 40px rgba(16, 31, 53, 0.09);
+  --shadow-lg: 0 8px 20px rgba(9, 19, 34, 0.2), 0 28px 64px rgba(9, 19, 34, 0.34);
+  --inset-specular: inset 0 1px 0 rgba(251, 248, 242, 0.14);
+  --container-max: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ink);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  inline-size: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   USWDS-Inspired Official Verification Banner (Expandable <details>)
+   ========================================================================== */
+
+.uswds-banner {
+  background-color: var(--navy-950);
+  color: rgba(246, 242, 233, 0.88);
+  border-block-end: 1px solid rgba(197, 155, 56, 0.32);
+  font-size: 0.8rem;
+}
+
+.uswds-banner details {
+  inline-size: 100%;
+}
+
+.uswds-banner summary {
+  list-style: none;
+  cursor: pointer;
+  padding-block: 0.52rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.uswds-banner summary::-webkit-details-marker {
+  display: none;
+}
+
+.uswds-banner__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-400);
+  text-transform: uppercase;
+}
+
+.uswds-banner__toggle {
+  color: var(--gold-400);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.uswds-banner__panel {
+  border-block-start: 1px solid var(--navy-border);
+  background-color: var(--navy-900);
+  padding-block: 1.25rem;
+}
+
+.uswds-banner__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.25rem;
+}
+
+.uswds-banner__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.uswds-banner__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  border-radius: 50%;
+  background-color: rgba(197, 155, 56, 0.14);
+  border: 1px solid rgba(197, 155, 56, 0.4);
+  color: var(--gold-400);
+}
+
+.uswds-banner__item strong {
+  display: block;
+  color: var(--vanilla);
+  margin-block-end: 0.2rem;
+  font-size: 0.84rem;
+}
+
+.uswds-banner__item p {
+  margin: 0;
+  color: rgba(246, 242, 233, 0.75);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.uswds-banner__item code {
+  color: var(--gold-400);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   SYM/BRK Wordmark
+   ========================================================================== */
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.05em;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.16rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.wordmark .slash {
+  color: var(--burgundy-700);
+  font-weight: 800;
+  padding-inline: 0.06em;
+}
+
+.wordmark--on-dark {
+  color: var(--vanilla);
+}
+
+.wordmark--on-dark .slash {
+  color: var(--gold-500);
+}
+
+/* ==========================================================================
+   Buttons & Badges (Refined Apple-style pill proportions)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding-block: 0.74rem;
+  padding-inline: 1.4rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: 0.93rem;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, #8b2235 0%, var(--burgundy-700) 100%);
+  color: var(--vanilla-elevated);
+  box-shadow: 0 2px 6px rgba(124, 29, 46, 0.28), inset 0 1px 0 rgba(251, 248, 242, 0.2);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(180deg, #7c1d2e 0%, var(--burgundy-800) 100%);
+  box-shadow: 0 4px 12px rgba(124, 29, 46, 0.36);
+}
+
+.btn--navy {
+  background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+  color: var(--vanilla-elevated);
+  box-shadow: 0 2px 6px rgba(16, 31, 53, 0.22);
+}
+
+.btn--navy:hover {
+  background: var(--navy-800);
+}
+
+.btn--hunter {
+  background: linear-gradient(180deg, var(--hunter-700) 0%, var(--hunter-800) 100%);
+  color: var(--vanilla-elevated);
+  box-shadow: 0 2px 6px rgba(27, 67, 50, 0.25);
+}
+
+.btn--hunter:hover {
+  background: var(--hunter-700);
+}
+
+.btn--vanilla {
+  background-color: var(--vanilla-elevated);
+  color: var(--navy-900);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn--vanilla:hover {
+  background-color: var(--vanilla-deep);
+}
+
+.btn--outline-dark {
+  background-color: rgba(246, 242, 233, 0.04);
+  border-color: rgba(246, 242, 233, 0.3);
+  color: var(--vanilla);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--gold-400);
+  background-color: rgba(246, 242, 233, 0.09);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  border-color: rgba(16, 31, 53, 0.32);
+  color: var(--navy-900);
+}
+
+.btn--outline-light:hover {
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--vanilla);
+}
+
+.btn--sm {
+  padding-block: 0.52rem;
+  padding-inline: 1.05rem;
+  font-size: 0.84rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.24rem;
+  padding-inline: 0.68rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge--hunter {
+  background-color: var(--hunter-100);
+  color: var(--hunter-800);
+  border: 1px solid rgba(27, 67, 50, 0.24);
+}
+
+.badge--burgundy {
+  background-color: var(--burgundy-100);
+  color: var(--burgundy-700);
+  border: 1px solid rgba(124, 29, 46, 0.24);
+}
+
+.badge--gold {
+  background-color: var(--gold-100);
+  color: var(--gold-600);
+  border: 1px solid rgba(197, 155, 56, 0.5);
+}
+
+.badge--dark-gold {
+  background-color: rgba(197, 155, 56, 0.16);
+  color: var(--gold-400);
+  border: 1px solid rgba(221, 184, 92, 0.42);
+}
+
+.badge--dark-hunter {
+  background-color: rgba(47, 117, 88, 0.28);
+  color: #b4e9cf;
+  border: 1px solid rgba(180, 233, 207, 0.3);
+}
+
+.badge--slate {
+  background-color: var(--slate-light);
+  color: var(--navy-900);
+  border: 1px solid var(--slate-border);
+}
+
+/* ==========================================================================
+   USWDS Civic Summary Box & Callout Alerts
+   ========================================================================== */
+
+.uswds-summary-box {
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--slate-subtle);
+  border: 1px solid var(--slate-border);
+  border-inline-start: 5px solid var(--navy-900);
+  box-shadow: var(--shadow-xs);
+}
+
+.uswds-summary-box--hunter {
+  background-color: var(--hunter-100);
+  border-color: rgba(27, 67, 50, 0.24);
+  border-inline-start-color: var(--hunter-800);
+}
+
+.uswds-summary-box--gold {
+  background-color: var(--gold-100);
+  border-color: rgba(197, 155, 56, 0.42);
+  border-inline-start-color: var(--gold-600);
+}
+
+.uswds-summary-box--burgundy {
+  background-color: var(--burgundy-100);
+  border-color: rgba(124, 29, 46, 0.24);
+  border-inline-start-color: var(--burgundy-700);
+}
+
+.uswds-summary-box h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--navy-900);
+}
+
+.uswds-summary-box p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--navy-600);
+}
+
+/* USWDS Numbered Process List */
+.process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: sym-step;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.process-list li {
+  counter-increment: sym-step;
+  position: relative;
+  padding-inline-start: 3.5rem;
+}
+
+.process-list li::before {
+  content: counter(sym-step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.1rem;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: 50%;
+  background-color: var(--navy-900);
+  color: var(--gold-400);
+  border: 2px solid var(--gold-500);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+}
+
+.process-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1.14rem;
+  inset-block-start: 2.65rem;
+  inset-block-end: -1.3rem;
+  inline-size: 2px;
+  background-color: var(--slate-border);
+}
+
+.process-list h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.08rem;
+  color: var(--navy-900);
+}
+
+.process-list p {
+  margin: 0 0 0.65rem;
+  font-size: 0.93rem;
+  color: var(--navy-600);
+}
+
+/* ==========================================================================
+   Site Navigation Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background-color: rgba(246, 242, 233, 0.92);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--slate-border);
+}
+
+.site-header--dark {
+  background-color: rgba(9, 19, 34, 0.93);
+  border-block-end-color: var(--navy-border);
+  color: var(--vanilla);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-block-size: 4.35rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.5rem;
+}
+
+.site-nav a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--navy-600);
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+.site-header--dark .site-nav a {
+  color: rgba(246, 242, 233, 0.74);
+}
+
+.site-header--dark .site-nav a:hover,
+.site-header--dark .site-nav a[aria-current="page"] {
+  color: var(--vanilla);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   Native Modal Dialogs (Modern Web Guidance compliant)
+   ========================================================================== */
+
+dialog.sym-dialog {
+  padding: 0;
+  border: 1px solid var(--slate-border);
+  border-block-start: 4px solid var(--gold-500);
+  border-radius: var(--radius-lg);
+  background-color: var(--vanilla-elevated);
+  color: var(--navy-900);
+  inline-size: min(92vw, 590px);
+  max-block-size: 88dvh;
+  overflow: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+dialog.sym-dialog--wide {
+  inline-size: min(94vw, 1020px);
+}
+
+dialog.sym-dialog[open] {
+  display: grid;
+}
+
+dialog.sym-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.sym-dialog::backdrop {
+  background-color: rgba(9, 19, 34, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.sym-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem 1rem;
+  border-block-end: 1px solid var(--slate-border);
+  background-color: var(--vanilla);
+}
+
+.sym-dialog__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--navy-900);
+}
+
+.sym-dialog__close {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--slate-border);
+  background-color: var(--vanilla-elevated);
+  color: var(--navy-900);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sym-dialog__close:hover {
+  background-color: var(--slate-light);
+}
+
+.sym-dialog__body {
+  padding: 1.35rem 1.5rem 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.sym-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-block-start: 1px solid var(--slate-border);
+  background-color: var(--slate-subtle);
+}
+
+/* ==========================================================================
+   USWDS-Inspired Identifier Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--navy-950);
+  color: rgba(246, 242, 233, 0.8);
+  border-block-start: 2px solid var(--gold-500);
+  padding-block: 3.75rem 2.25rem;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.45fr) repeat(3, minmax(150px, 1fr));
+  gap: 2.25rem;
+}
+
+.site-footer h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+}
+
+.site-footer a:hover {
+  color: var(--vanilla);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__bottom {
+  margin-block-start: 2.75rem;
+  padding-block-start: 1.4rem;
+  border-block-start: 1px solid var(--navy-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: rgba(246, 242, 233, 0.62);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--burgundy-700);
+}
+
+.eyebrow--gold {
+  color: var(--gold-400);
+}
+
+.eyebrow--hunter {
+  color: var(--hunter-800);
+}
+
+@media (max-width: 860px) {
+  .site-footer__grid,
+  .uswds-banner__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    padding-block: 0.75rem;
+  }
+}

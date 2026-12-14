@@ -1,0 +1,406 @@
+/* ==========================================================================
+   SYM/BRK — Free Gallery (Spotify Web Player-inspired Dark App Shell)
+   Uses SYM/BRK Deep Navy (#0A1423 / #112036) + Gold + Hunter Green + Burgundy
+   ========================================================================== */
+
+body.gallery-page {
+  background-color: var(--navy-950);
+  color: var(--vanilla);
+  min-block-size: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.gallery-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background-color: var(--navy-950);
+  border-block-end: 1px solid var(--navy-border);
+  padding-block: 0.75rem;
+  padding-inline: 1.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(220px, 460px) auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.gallery-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.gallery-home-pill {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border-radius: 50%;
+  background-color: var(--navy-850);
+  border: 1px solid var(--navy-border);
+  color: var(--vanilla);
+}
+
+.gallery-home-pill:hover {
+  border-color: var(--gold-500);
+}
+
+.gallery-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--navy-850);
+  border: 1.5px solid var(--navy-border);
+}
+
+.gallery-search:focus-within {
+  border-color: var(--gold-500);
+}
+
+.gallery-search input {
+  inline-size: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--vanilla);
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.gallery-search input::placeholder {
+  color: rgba(246, 242, 233, 0.52);
+}
+
+.gallery-topbar__links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.gallery-topbar__links a:not(.btn) {
+  color: rgba(246, 242, 233, 0.78);
+  font-weight: 500;
+}
+
+.gallery-topbar__links a:not(.btn):hover {
+  color: var(--vanilla);
+}
+
+/* 2-column Spotify-style Workspace */
+.gallery-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 8rem;
+  align-items: start;
+}
+
+.gallery-sidebar {
+  position: sticky;
+  inset-block-start: 4.9rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sidebar-panel {
+  border-radius: var(--radius-md);
+  background-color: var(--navy-900);
+  border: 1px solid var(--navy-border);
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.sidebar-panel h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.filter-nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: rgba(246, 242, 233, 0.8);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background-color: rgba(246, 242, 233, 0.06);
+  color: var(--vanilla);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--navy-800);
+  border-color: rgba(197, 155, 56, 0.45);
+  color: var(--vanilla);
+  font-weight: 600;
+}
+
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--gold-400);
+}
+
+.sidebar-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--navy-850);
+  border: 1px solid var(--navy-border);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sidebar-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--vanilla);
+}
+
+.sidebar-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(246, 242, 233, 0.72);
+}
+
+/* Main Feed */
+.gallery-feed {
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(124, 29, 46, 0.22) 0%, var(--navy-900) 240px);
+  border: 1px solid var(--navy-border);
+  padding: 1.6rem 1.75rem 2.25rem;
+  display: grid;
+  gap: 2.25rem;
+}
+
+.gallery-hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--navy-border);
+}
+
+.gallery-hero-strip h1 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  letter-spacing: -0.02em;
+}
+
+.gallery-hero-strip p {
+  margin: 0;
+  color: rgba(246, 242, 233, 0.76);
+  font-size: 0.96rem;
+}
+
+.shelf-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.shelf-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--vanilla);
+}
+
+.shelf-header__meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: rgba(246, 242, 233, 0.62);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.1rem;
+}
+
+.media-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.65rem;
+  padding: 0.95rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(28, 51, 84, 0.42);
+  border: 1px solid transparent;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.media-card:hover {
+  background-color: var(--navy-800);
+  border-color: rgba(197, 155, 56, 0.42);
+  transform: translateY(-2px);
+}
+
+.media-card__art {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: clip;
+  border: 1px solid var(--navy-border);
+  display: grid;
+  place-items: center;
+}
+
+.media-card__art > img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.media-card__play {
+  position: absolute;
+  inset-block-end: 0.65rem;
+  inset-inline-end: 0.65rem;
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  border-radius: 50%;
+  background-color: var(--gold-500);
+  color: var(--navy-950);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.media-card:hover .media-card__play {
+  transform: scale(1.06);
+  background-color: var(--gold-400);
+}
+
+.media-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--vanilla);
+}
+
+.media-card__desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(246, 242, 233, 0.72);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: clip;
+}
+
+.media-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block-start: 0.2rem;
+}
+
+.tag-tiny {
+  padding: 0.16rem 0.48rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  background-color: rgba(246, 242, 233, 0.08);
+  color: rgba(246, 242, 233, 0.84);
+}
+
+.tag-tiny--hunter {
+  background-color: rgba(36, 89, 67, 0.55);
+  color: #bcebd4;
+}
+
+.tag-tiny--burgundy {
+  background-color: rgba(124, 29, 46, 0.65);
+  color: #ffdce2;
+}
+
+.empty-state {
+  padding: 2.5rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--navy-border);
+  color: rgba(246, 242, 233, 0.7);
+}
+
+/* Sticky Bottom Conversion Banner (Spotify-inspired in Burgundy -> Navy + Gold) */
+.gallery-bottom-bar {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 45;
+  background: linear-gradient(90deg, var(--burgundy-700) 0%, var(--navy-800) 65%, var(--hunter-800) 100%);
+  border-block-start: 2px solid var(--gold-500);
+  padding: 0.75rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.gallery-bottom-bar__text {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.gallery-bottom-bar__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.gallery-bottom-bar__copy {
+  font-size: 0.92rem;
+  color: var(--vanilla);
+}
+
+@media (max-width: 920px) {
+  .gallery-topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-sidebar {
+    position: static;
+  }
+}

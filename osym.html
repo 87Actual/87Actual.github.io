@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSYM — Open Signal &amp; Digital Safety | SYM/BRK</title>
+  <meta name="description" content="OSYM by SYM/BRK: Never-paywalled vulnerability signal, IoT & telemetry hygiene, Small Business & Enterprise infrastructure baselines, breach-check tools, and curated security reading.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <!-- USWDS Official Verification Banner -->
+  <div class="uswds-banner">
+    <details>
+      <summary class="container">
+        <span class="uswds-banner__flag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          OSYM · Open Signal by SYM/BRK
+        </span>
+        <span>Always free · Never paywalled · Plain-English signal over CVE panic</span>
+        <span class="uswds-banner__toggle">How OSYM curates signal ⌄</span>
+      </summary>
+      <div class="uswds-banner__panel">
+        <div class="container uswds-banner__grid">
+          <div class="uswds-banner__item">
+            <span class="uswds-banner__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Automated Scout, Human Judgment</strong>
+              <p>An automated GitHub Action watches the CISA KEV catalog daily so nothing slips past—every write-up here is reviewed and written in plain English by a human.</p>
+            </div>
+          </div>
+          <div class="uswds-banner__item">
+            <span class="uswds-banner__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Primary Sources Only</strong>
+              <p>Every item links straight back to CISA, NIST, RustSec, or vendor PSIRTs—never fear-mongering clickbait or affiliate traps.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="wordmark" aria-label="SYM/BRK Home">
+        <span>SYM</span><span class="slash" aria-hidden="true">/</span><span>BRK</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Company</a>
+        <a href="product.html?p=ermias">Products</a>
+        <a href="free.html">Free Gallery</a>
+        <a href="osym.html" aria-current="page">OSYM</a>
+        <a href="security.html">Security Ledger</a>
+        <a href="https://lab.symbrook.io/" target="_blank" rel="noopener">Lab ↗</a>
+      </nav>
+      <div class="site-header__actions">
+        <a href="free.html" class="btn btn--outline-light btn--sm">Free Tools</a>
+        <a href="get.html?p=ermias" class="btn btn--primary btn--sm">Store &amp; Downloads</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + 3-Lane Audience Switcher -->
+    <section class="akido-hero" style="padding-block: 4rem 4.25rem;">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-block-end: 0.75rem;">
+          <span class="badge badge--hunter">OSYM · Always Free</span>
+          <span id="osym-updated" class="badge badge--slate">Updated Dec 2026</span>
+        </div>
+        <h1 style="max-inline-size: 24ch;">Signal over noise in cybersecurity, IoT, and digital safety.</h1>
+        <p class="akido-hero__lead">
+          Thousands of CVEs drop every month—most are noise. OSYM filters down to what is actually exploited, what affects everyday devices, IoT, and telemetry, and what you can fix in five minutes.
+        </p>
+
+        <div class="akido-hero__actions" style="margin-block-end: 2rem;">
+          <a href="#signal-feed" class="btn btn--primary">Active Signal Feed</a>
+          <a href="#safety-tools" class="btn btn--hunter">Breach &amp; Privacy Tools</a>
+          <a href="#business-infra" class="btn btn--outline-light">Business Infra (SMB &amp; Enterprise)</a>
+          <a href="#curated-reading" class="btn btn--outline-light">Curated Reading</a>
+        </div>
+
+        <div class="uswds-summary-box">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div>
+              <h3>Choose your depth</h3>
+              <p>Switch between plain-English everyday safety, builder/telemetry ops, or both lanes side-by-side.</p>
+            </div>
+            <div class="product-switcher" id="osym-lane-switcher" role="group" aria-label="Filter OSYM signal by audience">
+              <button type="button" class="btn btn--navy btn--sm" data-lane="all">All Signal (Dual-Lane)</button>
+              <button type="button" class="btn btn--outline-light btn--sm" data-lane="everyday">Everyday &amp; IoT</button>
+              <button type="button" class="btn btn--outline-light btn--sm" data-lane="builders">Builders &amp; Telemetry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Active Signal Feed -->
+    <section class="band band--slate" id="signal-feed">
+      <div class="container">
+        <div class="ledger-filters">
+          <div>
+            <p class="eyebrow">Active Vulnerability &amp; Threat Signal</p>
+            <h2 style="margin: 0; font-size: 1.95rem; letter-spacing: -0.025em; color: var(--navy-900);">What actually matters right now.</h2>
+          </div>
+          <span id="osym-count" class="mono" style="font-size: 0.8rem; color: var(--navy-600);"></span>
+        </div>
+
+        <div id="osym-feed-root" class="osym-feed"></div>
+      </div>
+    </section>
+
+    <!-- 2. Essential Breach, IoT & Telemetry Check Tools -->
+    <section class="band band--vanilla" id="safety-tools">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow eyebrow--hunter">Public Defense Utilities</p>
+          <h2>Check your exposure right now.</h2>
+          <p>Trusted, zero-nonsense external tools to check leaked credentials, inspect browser telemetry, verify suspicious hashes, and see what IoT ports are visible on your IP.</p>
+        </div>
+        <div id="safety-tools-root" class="safety-tools-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Embedded Business Infrastructure (Tabbed: Small Business vs Enterprise) -->
+    <section class="band band--slate" id="business-infra">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow">Business Infrastructure Baselines</p>
+          <h2>Practical architecture for teams—split by scale.</h2>
+          <p>A 12-person shop and a 10,000-seat enterprise don't need the same playbook. Toggle between Small Business and Enterprise baselines below.</p>
+        </div>
+
+        <div class="tabs-bar" id="infra-tabs" role="tablist" aria-label="Business infrastructure scale">
+          <button type="button" class="tab-btn" role="tab" id="tab-small" aria-controls="panel-small" aria-selected="true">
+            Small Business (1–50 Seats)
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-enterprise" aria-controls="panel-enterprise" aria-selected="false">
+            Enterprise &amp; Regulated
+          </button>
+        </div>
+
+        <div id="panel-small" class="tab-panel" role="tabpanel" aria-labelledby="tab-small"></div>
+        <div id="panel-enterprise" class="tab-panel" role="tabpanel" aria-labelledby="tab-enterprise" hidden></div>
+      </div>
+    </section>
+
+    <!-- 4. Evergreen IoT, Telemetry & Digital Safety Playbooks -->
+    <section class="band band--vanilla" id="playbooks">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow eyebrow--hunter">Evergreen Playbooks</p>
+          <h2>Four habits that eliminate most personal &amp; IoT risk.</h2>
+          <p>Shareable, plain-English checklists anyone can run through on a Sunday afternoon.</p>
+        </div>
+
+        <div class="pillars-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <article class="pillar-card pillar-card--burgundy">
+            <h3>1. Quarantine Smart Home &amp; IoT Devices</h3>
+            <p>Smart TVs, cameras, plugs, and printers rarely get long-term patches. Put them on a separate Guest or IoT Wi-Fi network with client isolation enabled and router UPnP turned off.</p>
+          </article>
+          <article class="pillar-card pillar-card--hunter">
+            <h3>2. Cut Silent Device &amp; Browser Telemetry</h3>
+            <p>Turn off diagnostic/advertising telemetry in OS settings, switch to encrypted DNS (Quad9 or Cloudflare), and audit browser extensions quarterly—fewer extensions means smaller blast radius.</p>
+          </article>
+          <article class="pillar-card pillar-card--gold">
+            <h3>3. Verify Software Before You Run It</h3>
+            <p>Download only from official domains, check SHA-256 checksums for security tools, and run unfamiliar binaries or links through VirusTotal before double-clicking.</p>
+          </article>
+          <article class="pillar-card">
+            <h3>4. Passkeys, Password Managers &amp; Breach Alerts</h3>
+            <p>Use unique generated passwords everywhere, lock email and banking with hardware keys or passkeys, and register your email on Have I Been Pwned for instant breach notifications.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Mandatory Curated Reading (Zero Clickbait) -->
+    <section class="band band--slate" id="curated-reading">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow">Curated Reading · Zero Clickbait</p>
+          <h2>Where real signal comes from.</h2>
+          <p>Bookmark these primary advisories and independent engineering outlets instead of chasing panic-driven headlines.</p>
+        </div>
+
+        <div class="reading-grid">
+          <article class="tool-panel tool-panel--active">
+            <span class="badge badge--hunter">Primary Official Sources</span>
+            <h3 style="margin: 0.75rem 0 0.25rem; font-size: 1.3rem; color: var(--navy-900);">Advisories, Standards &amp; Catalogs</h3>
+            <ul id="reading-official" class="reading-list"></ul>
+          </article>
+
+          <article class="tool-panel tool-panel--next">
+            <span class="badge badge--gold">Independent Analysis</span>
+            <h3 style="margin: 0.75rem 0 0.25rem; font-size: 1.3rem; color: var(--navy-900);">High-Signal Research &amp; Reporting</h3>
+            <ul id="reading-independent" class="reading-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="margin-block-start: 0; padding-block-start: 0; border: 0;">
+        <span class="wordmark wordmark--on-dark">SYM<span class="slash">/</span>BRK</span>
+        <span>
+          <a href="index.html">Company</a> ·
+          <a href="product.html?p=ermias">Products</a> ·
+          <a href="free.html">Free Gallery</a> ·
+          <a href="security.html">Security Ledger</a> ·
+          <a href="https://lab.symbrook.io/" target="_blank" rel="noopener">Lab ↗</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/osym-data.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const data = window.SYMBRK_OSYM;
+      const esc = window.SYMBRK_UI.escapeHtml;
+      let activeLane = "all";
+
+      document.getElementById("osym-updated").textContent = `Updated ${data.lastUpdated}`;
+
+      const badgeClass = {
+        critical: "badge--burgundy",
+        watch: "badge--gold",
+        resolved: "badge--hunter"
+      };
+
+      function renderFeed() {
+        const items = activeLane === "all"
+          ? data.briefings
+          : data.briefings.filter((b) => b.lane === activeLane);
+
+        document.getElementById("osym-count").textContent = `${items.length} ACTIVE ${items.length === 1 ? "BRIEFING" : "BRIEFINGS"}`;
+        const expandTech = activeLane === "builders";
+
+        document.getElementById("osym-feed-root").innerHTML = items
+          .map((b) => `
+            <article class="signal-card signal-card--${esc(b.severity)}">
+              <div class="signal-card__top">
+                <div class="signal-card__badges">
+                  <span class="badge ${badgeClass[b.severity] || "badge--slate"}">${esc(b.statusLabel)}</span>
+                  ${b.tags.map((t) => `<span class="badge badge--slate">${esc(t)}</span>`).join("")}
+                </div>
+                <span class="mono" style="font-size: 0.76rem; color: var(--slate-muted);">${esc(b.id)} · ${esc(b.date)}</span>
+              </div>
+
+              <h3>${esc(b.title)}</h3>
+
+              <div class="signal-card__plain">
+                <div class="signal-box">
+                  <span class="signal-box__label">Who Actually Needs to Care</span>
+                  <p>${esc(b.whoCares)}</p>
+                </div>
+                <div class="signal-box">
+                  <span class="signal-box__label">5-Minute Action</span>
+                  <p>${esc(b.fiveMinFix)}</p>
+                </div>
+              </div>
+
+              <details class="signal-tech" ${expandTech ? "open" : ""}>
+                <summary>Technical Breakdown · ${esc(b.tech.cve)} · ${esc(b.tech.cvss)}</summary>
+                <div class="signal-tech__grid">
+                  <div><strong>Reference / Pattern:</strong> ${esc(b.tech.cve)}</div>
+                  <div><strong>Severity:</strong> ${esc(b.tech.cvss)}</div>
+                  <div><strong>Status:</strong> ${esc(b.tech.kevAdded)}</div>
+                  <div><strong>Affected Surface:</strong> ${esc(b.tech.affected)}</div>
+                  <div style="grid-column: 1 / -1;"><strong>Telemetry &amp; Detection Note:</strong> ${esc(b.tech.telemetryNote)}</div>
+                  <div style="grid-column: 1 / -1;">
+                    <strong>Primary Source:</strong>
+                    <a href="${esc(b.tech.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--burgundy-700); text-decoration:underline;">${esc(b.tech.sourceLabel)} ↗</a>
+                  </div>
+                </div>
+              </details>
+            </article>
+          `)
+          .join("");
+      }
+
+      // Lane switcher
+      const laneSwitcher = document.getElementById("osym-lane-switcher");
+      laneSwitcher.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-lane]");
+        if (!btn) return;
+        activeLane = btn.getAttribute("data-lane");
+        laneSwitcher.querySelectorAll("button").forEach((b) => {
+          b.className = b === btn ? "btn btn--navy btn--sm" : "btn btn--outline-light btn--sm";
+        });
+        renderFeed();
+      });
+
+      // Safety tools grid
+      document.getElementById("safety-tools-root").innerHTML = data.tools
+        .map((t) => `
+          <article class="safety-tool-card">
+            <div><span class="badge badge--${esc(t.tone)}">${esc(t.badge)}</span></div>
+            <h3>${esc(t.name)}</h3>
+            <p>${esc(t.desc)}</p>
+            <div>
+              <a href="${esc(t.url)}" target="_blank" rel="noopener" class="btn btn--outline-light btn--sm">Open Tool ↗</a>
+            </div>
+          </article>
+        `)
+        .join("");
+
+      // Business Infra panels (Small Business vs Enterprise)
+      function renderInfraPanel(targetId, section) {
+        document.getElementById(targetId).innerHTML = `
+          <p class="eyebrow eyebrow--hunter">${esc(section.eyebrow)}</p>
+          <h3>${esc(section.title)}</h3>
+          <p style="max-inline-size: 66ch;">${esc(section.lead)}</p>
+          <div class="infra-grid">
+            ${section.cards.map((c) => `
+              <article class="infra-card">
+                <h4>${esc(c.title)}</h4>
+                <p>${esc(c.body)}</p>
+                <ul class="feature-checklist">
+                  ${c.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}
+                </ul>
+              </article>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      renderInfraPanel("panel-small", data.businessInfra.small);
+      renderInfraPanel("panel-enterprise", data.businessInfra.enterprise);
+
+      const infraTabs = document.getElementById("infra-tabs");
+      infraTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest('[role="tab"]');
+        if (!btn) return;
+        infraTabs.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("panel-small").hidden = btn.id !== "tab-small";
+        document.getElementById("panel-enterprise").hidden = btn.id !== "tab-enterprise";
+      });
+
+      // Curated reading
+      function renderReading(targetId, list) {
+        document.getElementById(targetId).innerHTML = list
+          .map((item) => `
+            <li>
+              <a href="${esc(item.url)}" target="_blank" rel="noopener">
+                <strong>${esc(item.title)} ↗</strong>
+                <span>${esc(item.desc)}</span>
+              </a>
+            </li>
+          `)
+          .join("");
+      }
+
+      renderReading("reading-official", data.curatedReading.official);
+      renderReading("reading-independent", data.curatedReading.independent);
+
+      renderFeed();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | SYM/BRK</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="site-header site-header--dark">
+    <div class="container site-header__inner">
+      <a href="index.html" class="wordmark wordmark--on-dark" aria-label="SYM/BRK Home">
+        <span>SYM</span><span class="slash" aria-hidden="true">/</span><span>BRK</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Company</a>
+        <a href="product.html?p=ermias" aria-current="page">Products</a>
+        <a href="free.html">Free Gallery</a>
+        <a href="osym.html">OSYM</a>
+        <a href="security.html">Security Ledger</a>
+        <a href="https://lab.symbrook.io/" target="_blank" rel="noopener">Lab ↗</a>
+      </nav>
+      <div class="site-header__actions">
+        <a href="free.html" class="btn btn--outline-dark btn--sm">Free Gallery</a>
+        <a id="header-get-btn" href="get.html?p=ermias" class="btn btn--primary btn--sm">Download / Buy</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Zorin / Red Hat Sticky Product Sub-Nav -->
+  <div class="product-subnav">
+    <div class="container product-subnav__inner">
+      <div class="product-subnav__title">
+        <span id="subnav-name">Ermias</span>
+        <div class="product-switcher" aria-label="Switch product">
+          <a href="product.html?p=ermias" data-switch="ermias">Ermias</a>
+          <a href="product.html?p=codemas" data-switch="codemas">CodeMas</a>
+          <a href="product.html?p=dirtysocs" data-switch="dirtysocs">DirtySOCS</a>
+        </div>
+      </div>
+      <nav class="product-subnav__links" aria-label="Product sections">
+        <a href="#overview">Overview</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="#next">Editions</a>
+        <a href="#faq">FAQ</a>
+        <a id="subnav-get-btn" href="get.html?p=ermias" class="btn btn--primary btn--sm">Get Product →</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- Talos + Red Hat Dark Obsidian-Navy Hero with Real Studio Screenshot -->
+    <section class="product-hero" id="overview">
+      <div class="container product-hero__grid">
+        <div>
+          <span id="hero-badge" class="badge badge--dark-gold">v0.2.0 · Verified Release</span>
+          <h1>
+            <span id="hero-headline">Ermias.</span>
+            <span id="hero-subheadline" class="product-hero__sub">A local workbot, not a chatbot.</span>
+          </h1>
+          <p id="hero-lead" class="product-hero__lead"></p>
+
+          <div class="product-hero__actions">
+            <a id="hero-get-btn" href="get.html?p=ermias" class="btn btn--primary">Download Free or Buy Once →</a>
+            <a id="hero-repo-btn" href="https://github.com/87Actual/Ermias" target="_blank" rel="noopener" class="btn btn--outline-dark">Inspect Source ↗</a>
+          </div>
+
+          <div class="platform-strip">
+            <span>AVAILABLE ON:</span>
+            <div id="hero-platforms" style="display: contents;"></div>
+          </div>
+        </div>
+
+        <div class="studio-frame">
+          <div class="studio-frame__bar">
+            <span class="studio-frame__dots" aria-hidden="true">
+              <span class="studio-frame__dot studio-frame__dot--burgundy"></span>
+              <span class="studio-frame__dot studio-frame__dot--gold"></span>
+              <span class="studio-frame__dot studio-frame__dot--hunter"></span>
+            </span>
+            <span id="window-title">ermias-workbench</span>
+            <span class="badge badge--dark-hunter">REAL UI</span>
+          </div>
+          <button id="hero-zoom-btn" type="button" class="studio-frame__media" aria-label="Enlarge product screenshot">
+            <img id="hero-img" src="assets/screenshots/ermias-hero.png" alt="Product screenshot" width="1280" height="800" fetchpriority="high">
+            <span class="studio-frame__zoom-hint">Click to inspect ↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Talos-Inspired 5-Tile Quantitative Proof Bar -->
+    <section class="proof-bar" aria-label="Key engineering metrics">
+      <div class="container">
+        <div id="proof-grid" class="proof-bar__grid"></div>
+      </div>
+    </section>
+
+    <!-- Zorin-Inspired Alternating Feature Blocks with Real App Screenshots -->
+    <section class="band band--vanilla" id="capabilities">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow">Real Capabilities</p>
+          <h2>Designed for clarity, engineered for verification.</h2>
+          <p>Every screen below is captured directly from the live build—no mock renders, no vaporware.</p>
+        </div>
+        <div id="feature-stack" class="feature-stack"></div>
+      </div>
+    </section>
+
+    <!-- Red Hat-Inspired Tabbed Use Cases -->
+    <section class="band band--slate" id="use-cases">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow eyebrow--hunter">Operational Use Cases</p>
+          <h2>How solo builders and teams run it.</h2>
+          <p>Select a workflow to see exact packaging, verification, and runtime constraints.</p>
+        </div>
+        <div id="usecase-tabs" class="tabs-bar" role="tablist" aria-label="Product use cases"></div>
+        <div id="usecase-panels"></div>
+      </div>
+    </section>
+
+    <!-- Red Hat-Inspired "What's Next?" Row -->
+    <section class="band band--vanilla" id="next">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow">What’s Next</p>
+          <h2>Try <span id="next-product-name">Ermias</span> free—or own Pro with a single payment.</h2>
+        </div>
+        <div class="next-grid">
+          <article class="next-card">
+            <span class="badge badge--gold">One-Time Ownership</span>
+            <h3>Compare Free vs. Pro</h3>
+            <p>Start free with zero account wall, or purchase a one-time v1.x license with signed installers.</p>
+            <a id="next-buy-link" href="get.html?p=ermias" class="btn btn--primary btn--sm">Go to Editions →</a>
+          </article>
+          <article class="next-card">
+            <span class="badge badge--hunter">Always Free</span>
+            <h3>Explore the Free Gallery</h3>
+            <p>Launch browser apps, grab open-source binaries, and browse reference dossiers immediately.</p>
+            <a href="free.html" class="btn btn--hunter btn--sm">Open Free Gallery</a>
+          </article>
+          <article class="next-card">
+            <span class="badge badge--slate">CISA / NIST SSDF</span>
+            <h3>Inspect Security Ledger</h3>
+            <p>Verify our SHA-256 signing key, toolchain, and public OWASP WSTG / CVSS v4.0 audit history.</p>
+            <a href="security.html" class="btn btn--outline-light btn--sm">Read Security Ledger</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zorin-Inspired 2-Column Native FAQ Accordion -->
+    <section class="band band--slate" id="faq">
+      <div class="container">
+        <div class="band__header">
+          <p class="eyebrow">Questions</p>
+          <h2>Straight answers.</h2>
+        </div>
+        <section id="faq-grid" class="faq-grid" aria-label="Frequently asked questions"></section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog closedby="any"> Screenshot Lightbox -->
+  <dialog id="lightbox-dialog" class="sym-dialog sym-dialog--wide" closedby="any" aria-labelledby="lightbox-title">
+    <div class="sym-dialog__header">
+      <div>
+        <span class="badge badge--gold" style="margin-bottom: 0.3rem;">Full-Resolution Build Capture</span>
+        <h1 id="lightbox-title" class="sym-dialog__title">Product Screenshot</h1>
+      </div>
+      <form method="dialog">
+        <button class="sym-dialog__close" aria-label="Close screenshot preview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="sym-dialog__body" style="padding: 1rem; background-color: var(--navy-950);">
+      <img id="lightbox-img" src="" alt="" style="inline-size: 100%; block-size: auto; border-radius: var(--radius-md);">
+    </div>
+    <div class="sym-dialog__footer">
+      <form method="dialog">
+        <button class="btn btn--outline-light btn--sm" autofocus>Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="margin-block-start: 0; padding-block-start: 0; border: 0;">
+        <span class="wordmark wordmark--on-dark">SYM<span class="slash">/</span>BRK</span>
+        <span>
+          <a href="index.html">Company</a> ·
+          <a href="free.html">Free Gallery</a> ·
+          <a href="osym.html">OSYM</a> ·
+          <a href="security.html">Security Ledger</a> ·
+          <a href="https://lab.symbrook.io/" target="_blank" rel="noopener">Lab ↗</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const p = window.SYMBRK_UI.getSelectedProduct();
+      const esc = window.SYMBRK_UI.escapeHtml;
+
+      document.title = `${p.name} | SYM/BRK`;
+      document.getElementById("subnav-name").textContent = p.name;
+      document.getElementById("next-product-name").textContent = p.name;
+
+      ["header-get-btn", "subnav-get-btn", "hero-get-btn", "next-buy-link"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = `get.html?p=${p.slug}`;
+      });
+      document.getElementById("subnav-get-btn").textContent = `Get ${p.name} →`;
+
+      document.querySelectorAll("[data-switch]").forEach((link) => {
+        if (link.getAttribute("data-switch") === p.slug) {
+          link.setAttribute("aria-current", "page");
+        }
+      });
+
+      document.getElementById("hero-badge").textContent = `${p.version} · ${p.category}`;
+      document.getElementById("hero-headline").textContent = p.headline;
+      document.getElementById("hero-subheadline").textContent = p.subheadline;
+      document.getElementById("hero-lead").textContent = p.lead;
+      document.getElementById("hero-repo-btn").href = p.repoUrl;
+      document.getElementById("window-title").textContent = p.windowTitle;
+
+      const heroImg = document.getElementById("hero-img");
+      heroImg.src = p.heroImage;
+      heroImg.alt = p.heroAlt;
+
+      document.getElementById("hero-platforms").innerHTML = p.platforms
+        .map((plat) => `<span class="platform-chip">${esc(plat)}</span>`)
+        .join("");
+
+      document.getElementById("proof-grid").innerHTML = p.metrics
+        .map((m) => `
+          <div class="proof-tile">
+            <span class="proof-tile__val">${esc(m.value)}</span>
+            <span class="proof-tile__label">${esc(m.label)}</span>
+          </div>
+        `)
+        .join("");
+
+      // Lightbox helper
+      const lightbox = document.getElementById("lightbox-dialog");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbTitle = document.getElementById("lightbox-title");
+
+      function openLightbox(src, alt, title) {
+        lbImg.src = src;
+        lbImg.alt = alt;
+        lbTitle.textContent = title;
+        lightbox.showModal();
+      }
+
+      document.getElementById("hero-zoom-btn").addEventListener("click", () => {
+        openLightbox(p.heroImage, p.heroAlt, `${p.name} — Live Build Capture`);
+      });
+
+      // Alternating features with real screenshots
+      const featureStack = document.getElementById("feature-stack");
+      featureStack.innerHTML = p.features
+        .map((f, idx) => `
+          <article class="feature-row ${idx % 2 === 1 ? "feature-row--reverse" : ""}">
+            <div>
+              <p class="eyebrow">${esc(f.eyebrow)}</p>
+              <h3>${esc(f.title)}</h3>
+              <p>${esc(f.body)}</p>
+              <ul class="feature-checklist">
+                ${f.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="feature-row__visual feature-shot-card">
+              <button
+                type="button"
+                class="studio-frame__media"
+                data-zoom-src="${esc(f.image)}"
+                data-zoom-alt="${esc(f.imageAlt)}"
+                data-zoom-title="${esc(f.title)}"
+                aria-label="Enlarge screenshot: ${esc(f.title)}"
+              >
+                <img src="${esc(f.image)}" alt="${esc(f.imageAlt)}" width="960" height="600" loading="lazy">
+                <span class="studio-frame__zoom-hint">Inspect full size ↗</span>
+              </button>
+              <div class="feature-shot-card__cap">
+                <span>${esc(f.caption)}</span>
+                <span>VERIFIED BUILD</span>
+              </div>
+            </div>
+          </article>
+        `)
+        .join("");
+
+      featureStack.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-zoom-src]");
+        if (!trigger) return;
+        openLightbox(
+          trigger.getAttribute("data-zoom-src"),
+          trigger.getAttribute("data-zoom-alt"),
+          trigger.getAttribute("data-zoom-title")
+        );
+      });
+
+      // Tabbed use cases
+      const tabsEl = document.getElementById("usecase-tabs");
+      const panelsEl = document.getElementById("usecase-panels");
+
+      tabsEl.innerHTML = p.useCases
+        .map((uc, idx) => `
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-${esc(uc.id)}"
+            aria-controls="panel-${esc(uc.id)}"
+            aria-selected="${idx === 0 ? "true" : "false"}"
+          >${esc(uc.label)}</button>
+        `)
+        .join("");
+
+      panelsEl.innerHTML = p.useCases
+        .map((uc, idx) => `
+          <div
+            class="tab-panel"
+            role="tabpanel"
+            id="panel-${esc(uc.id)}"
+            aria-labelledby="tab-${esc(uc.id)}"
+            ${idx === 0 ? "" : "hidden"}
+          >
+            <div class="tab-panel__grid">
+              <div>
+                <h3>${esc(uc.title)}</h3>
+                <p>${esc(uc.body)}</p>
+              </div>
+              <div class="spec-box">
+                ${uc.specs.map((s) => `<div>${esc(s)}</div>`).join("")}
+              </div>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      tabsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest('[role="tab"]');
+        if (!btn) return;
+        tabsEl.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute("aria-selected", "false"));
+        panelsEl.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+          panel.hidden = true;
+        });
+        btn.setAttribute("aria-selected", "true");
+        const target = document.getElementById(btn.getAttribute("aria-controls"));
+        if (target) target.hidden = false;
+      });
+
+      // Exclusive native FAQ accordion
+      document.getElementById("faq-grid").innerHTML = p.faqs
+        .map((item) => `
+          <details class="faq-item" name="faq">
+            <summary>${esc(item.q)}</summary>
+            <p>${esc(item.a)}</p>
+          </details>
+        `)
+        .join("");
+    })();
+  </script>
+</body>
+</html>

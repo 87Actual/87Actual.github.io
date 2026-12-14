@@ -1,0 +1,11 @@
+# SYM/BRK (Symbrook) Security Policy — RFC 9116
+Contact: mailto:security@symbrook.io
+Contact: https://github.com/87Actual/purple-team-ledger
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://symbrook.io/.well-known/security.txt
+Policy: https://symbrook.io/security.html
+Acknowledgments: https://github.com/87Actual/purple-team-ledger
+
+# Official Release Signing Fingerprint:
+# SHA256:WDfb3rTA5YwFyS9ZngX2NayVgp1HQYl30IgPzN67am4
