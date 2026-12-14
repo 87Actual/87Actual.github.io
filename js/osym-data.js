@@ -84,7 +84,7 @@ window.SYMBRK_OSYM = {
         cvss: "8.6 High (Data & Compute Exposure)",
         kevAdded: "Recurring Field Finding",
         affected: "Self-hosted LLM APIs, Prometheus/Grafana, MQTT IoT brokers",
-        telemetryNote: "Check your public IP on Shodan/Censys to confirm zero internal telemetry or AI ports are indexed externally.",
+        telemetryNote: "Verify from an external connection (or your router firewall logs) that zero internal telemetry or AI ports respond on your own public IP.",
         sourceLabel: "NIST SP 800-207 Zero Trust Architecture",
         sourceUrl: "https://csrc.nist.gov/publications/detail/sp/800-207/final"
       }
@@ -122,11 +122,11 @@ window.SYMBRK_OSYM = {
       url: "https://www.virustotal.com/"
     },
     {
-      badge: "IoT & Edge Check",
+      badge: "DNS & Telemetry",
       tone: "burgundy",
-      name: "Shodan",
-      desc: "Check whether your home IP, IoT cameras, routers, or self-hosted telemetry dashboards are accidentally exposed to the public internet.",
-      url: "https://www.shodan.io/"
+      name: "DNSLeakTest",
+      desc: "Verify whether your ISP, router, or VPN is leaking unencrypted DNS queries—strictly inspects only your own active connection.",
+      url: "https://www.dnsleaktest.com/"
     },
     {
       badge: "Privacy Playbook",

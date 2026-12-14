@@ -34,7 +34,7 @@ Keep the experimental museum (`lab.symbrook.io`) intact while giving Symbrook an
 | `product.html?p=<slug>` | Talos Linux + Red Hat + Zorin OS | Sticky sub-nav, dark hero with studio screenshot + zoom lightbox, Burgundy 5-metric proof bar, alternating real-UI features, tabbed use cases, native FAQ |
 | `get.html?p=<slug>` | Zorin `/os/download/` + Talos | Transparent **One-Time Purchase (Own v1.x Forever)** Pro card with honest anti-subscription rationale + frictionless **$0 Free Community** card + comparison grid + SHA-256 modal |
 | `free.html` | Spotify Web Player (Dark Navy) | Browseable dark app shell with live `<search>`, left toolkit filters, real screenshot thumbnails, quick-launch modal, sticky store bar |
-| `osym.html` | USWDS + Signal Intelligence | Never-paywalled **OSYM** hub: 3-lane depth switcher (`All Signal`, `Everyday & IoT`, `Builders & Telemetry`), public defense tools (`Have I Been Pwned`, `CISA KEV`, `Shodan`, `VirusTotal`, `EFF Cover Your Tracks`, `Privacy Guides`), embedded tabbed **Business Infra (`Small Business` vs `Enterprise`)**, IoT/telemetry playbooks, and mandatory Curated Reading |
+| `osym.html` | USWDS + Signal Intelligence | Never-paywalled **OSYM** hub: 3-lane depth switcher (`All Signal`, `Everyday & IoT`, `Builders & Telemetry`), public defense tools (`Have I Been Pwned`, `CISA KEV`, `DNSLeakTest`, `VirusTotal`, `EFF Cover Your Tracks`, `Privacy Guides`), embedded tabbed **Business Infra (`Small Business` vs `Enterprise`)**, IoT/telemetry playbooks, and mandatory Curated Reading |
 | `security.html` | CISA Secure by Design + NIST SSDF | Structured Purple-Team Engagement Log, 3-step USWDS binary verification Process List, active + Phase-2 toolchain, signing fingerprint, and RFC 9116 `/.well-known/security.txt` |
 
 ---
@@ -48,7 +48,7 @@ Keep the experimental museum (`lab.symbrook.io`) intact while giving Symbrook an
 ---
 
 ## 5. Operational Assets Included in This Repo
-- `docs/PURPLE_TEAM_RUNBOOK.md` — Upgraded 3-layer purple-team engagement runbook (adding `cargo-audit`, `cargo-deny`, `TFLint`, `OpenSSF Scorecard`, non-container `Syft`/`Grype`, `vexctl` OpenVEX, `Sigstore Cosign`, `Tetragon`/`Falco`, and `Playwright`).
+- `docs/RoninRuntime.md` — Upgraded 3-layer purple-team engagement runbook (adding `cargo-audit`, `cargo-deny`, `TFLint`, `OpenSSF Scorecard`, non-container `Syft`/`Grype`, `vexctl` OpenVEX, `Sigstore Cosign`, `Tetragon`/`Falco`, and `Playwright`).
 - `.well-known/security.txt` — Machine-readable RFC 9116 vulnerability disclosure policy.
 - `scripts/osym_scout.py` + `.github/workflows/osym-scout.yml` — Automated daily CISA KEV watcher that pushes alerts via `OSYM_NTFY_URL` and opens pre-filled GitHub Issue drafts so a human writes the plain-English OSYM briefing.
 - `assets/screenshots/` — 12 live build captures pulled directly from `Ermias`, `CodeMas`, `DirtySOCS`, and `Veyepr`.

@@ -2,14 +2,14 @@
 
 Static-first, zero-tracker storefront and open-signal hub built around the official **SYM/BRK** palette (**Burgundy**, **Gold**, **Hunter Green**, **Navy Blue**, **Vanilla**, and **Light Slate**).
 
-See [`docs/BRAND_AND_ARCHITECTURE.md`](docs/BRAND_AND_ARCHITECTURE.md) for the complete `v1.0-baseline` brand, domain, pricing, and architecture specification, and [`docs/PURPLE_TEAM_RUNBOOK.md`](docs/PURPLE_TEAM_RUNBOOK.md) for the upgraded 3-layer security runbook.
+See [`docs/BRAND_AND_ARCHITECTURE.md`](docs/BRAND_AND_ARCHITECTURE.md) for the complete `v1.0-baseline` brand, domain, pricing, and architecture specification, and [`docs/RoninRuntime.md`](docs/RoninRuntime.md) for the upgraded 3-layer security runbook.
 
 ## Pages Included
 - `index.html` — **Company Home** (Akido Labs editorial bands + USWDS verification banner + real flagship screenshots)
 - `product.html?p=ermias|codemas|dirtysocs` — **Product Landing Page** (Talos dark hero + proof bar, Zorin alternating real-UI features + lightbox + FAQ, Red Hat sticky sub-nav + tabbed use cases)
 - `get.html?p=ermias|codemas|dirtysocs` — **Editions, Download & One-Time Purchase Page** (Zorin `/os/download/` hierarchy + transparent one-time ownership vs optional monthly callout + native `<dialog>` SHA-256 & checkout modals)
 - `free.html` — **Free Gallery** (Spotify Web Player-inspired Deep Navy workspace with live `<search>`, left toolkit filters, real screenshot thumbnails, quick-launch modal, and sticky store bar)
-- `osym.html` — **OSYM (Open Signal & Digital Safety)** (Always free: 3-lane switcher, IoT & telemetry focus, `Have I Been Pwned` / `CISA KEV` / `Shodan` / `VirusTotal` / `EFF` tools, tabbed **Business Infra: Small Business vs Enterprise**, playbooks, and Curated Reading)
+- `osym.html` — **OSYM (Open Signal & Digital Safety)** (Always free: 3-lane switcher, IoT & telemetry focus, `Have I Been Pwned` / `CISA KEV` / `DNSLeakTest` / `VirusTotal` / `EFF` tools, tabbed **Business Infra: Small Business vs Enterprise**, playbooks, and Curated Reading)
 - `security.html` + `.well-known/security.txt` — **CISA / NIST SSDF Security Ledger** (Filterable purple-team log, USWDS 3-step verification Process List, active + Phase-2 toolchain, signing fingerprint, RFC 9116 policy)
 
 ## Automated OSYM Daily Scout
